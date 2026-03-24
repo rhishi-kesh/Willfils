@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #CC0D0E;
+  --color-primary-v2: #791112;
+  --color-secondary: #132B4A;
+  --color-secondary-v2: #636A82;
+  --color-gray: #4A5565;
+  --font-lexend: "Lexend", sans-serif;
+}
+
+body {
+  @apply font-lexend overflow-x-hidden;
+}
+
+p {
+  @apply text-sm md:text-lg text-gray;
+}
+
+h3 {
+  @apply text-5xl text-primary;
+}
+
+h4 {
+  @apply md:text-5xl text-xl;
+}
+
+h5 {
+  @apply md:text-4xl text-lg;
+}
+
+h6{ 
+  @apply text-xl font-medium;
+}
