@@ -7,7 +7,7 @@ const VerticalCard = ({
   image,
 }) => {
   return (
-    <div className="rounded-xl shadow">
+    <div className="rounded-xl shadow-lg">
       <div>
         <img
           src={image}

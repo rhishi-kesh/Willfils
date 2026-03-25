@@ -15,7 +15,8 @@ const SectionTitle = ({
     <div className={`mx-auto ${alignClass} my-6`}>
       <h4 className="font-bold">{title}</h4>
       <p
-        className={`my-2 md:my-4 font-medium mx-auto w-full md:w-[${width}]`}
+        style={{ maxWidth: width }}
+        className="my-2 md:my-4 font-medium mx-auto w-full"
       >
         {description}
       </p>

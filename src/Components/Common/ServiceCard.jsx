@@ -1,0 +1,56 @@
+import React from "react";
+import { Arrow, Check } from "../../Shared/SVG/SvgContainer";
+import Icon from "../../assets/shild.png"
+
+const ServiceCard = (
+    {
+        title = "Managed SOC Service",
+        description = "24/7 security operations centre monitoring...",
+        image,
+        benefits = [],       // array
+        showBenefits = true, // condition
+        showButton = true,   // condition
+        buttonText = "Learn More",
+        link = "#",
+    }
+) => {
+  return (
+    <div className="rounded-xl shadow-lg p-5 text-center">
+      <div className="flex justify-center">
+        <img src={image} alt={title} className="h-12 w-auto" />
+      </div>
+
+      <div>
+        <h6 className="mt-5 mb-3">{title}</h6>
+        <p className="mt-2 font-light">{description}</p>
+
+        {showBenefits && benefits.length > 0 && (
+        <div className="py-1">
+            <p className="font-medium">Key Benefits</p>
+            <ul className="my-2">
+                {benefits.map((item, index) => (
+                <li key={index} className="flex justify-start gap-2 text-gray font-light my-2">
+                    <span>
+                        <Check/>
+                    </span>
+                    <span>
+                        {item}
+                    </span>
+                </li>
+                ))}
+            </ul>
+        </div>
+        )}
+
+        {showButton && (
+        <a href={link} className="flex justify-center mt-3 text-lg text-primary">
+          <span className="me-2">{buttonText}</span>
+          <Arrow/>
+        </a>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default ServiceCard;

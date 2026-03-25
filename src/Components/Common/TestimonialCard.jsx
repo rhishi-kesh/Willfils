@@ -10,7 +10,7 @@ const TestimonialCard = ({
   address,
 }) => {
   return (
-    <div className="rounded-xl shadow p-5 bg-white">
+    <div className="rounded-xl shadow-lg p-5 bg-white">
 
       <div className="flex items-center gap-1">
         {[...Array(star)].map((_, i) => (
