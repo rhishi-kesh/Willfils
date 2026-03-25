@@ -13,32 +13,29 @@ const router = createBrowserRouter([
     path: "/",
     element: <RootLayout />,
     children: [
-      // {
-      //   index: true,
-      //   element: <Home />,
-      // },
-      // {
-      //   // path: "/Service",
-      //   index: true,
-      //   element: <Service />,
-      // },
-      // {
-      //   // path: "/Service",
-      //   index: true,
-      //   element: <About />,
-      // },
-      // {
-      //   // path: "/Service",
-      //   index: true,
-      //   element: <Blog />,
-      // },
       {
-        // path: "/Service",
         index: true,
+        element: <Home />,
+      },
+      {
+        path: "/Service",
+        element: <Service />,
+      },
+      {
+        path: "/about",
+        element: <About />,
+      },
+      {
+        path: "/blogs",
+        element: <Blog />,
+      },
+      {
+        path: "/contact",
         element: <Contact />,
       },
     ],
   },
+  
   // 404
   {
     path: "*",

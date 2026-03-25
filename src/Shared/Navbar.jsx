@@ -1,9 +1,21 @@
+import { Link, useLocation } from "react-router-dom";
 import Container from "./Container";
 import Logo from '../assets/Logo.svg'
 import Button from "../Components/Common/Button";
 import {Close} from './SVG/SvgContainer';
 
 const Navbar = () => {
+	const location = useLocation();
+
+	const navItems = [
+		{ name: "Home", path: "/" },
+		{ name: "Service", path: "/service" },
+		{ name: "About Us", path: "/about" },
+		{ name: "Blog", path: "/blogs" },
+		{ name: "Partner", path: "/partner" }, // ⚠️ not in routes yet
+		{ name: "Contact Us", path: "/contact" },
+	];
+
   return (
     <nav className="relative md:fixed top-0 md:top-12 left-0 w-full z-50 ">
       <Container>
@@ -21,24 +33,20 @@ const Navbar = () => {
 				</div>
 				<div>
 					<ul className="flex flex-col md:flex-row justify-end gap-3 md:gap-8 text-lg">
-						<li>
-							<a href="" className="text-black hover:text-primary hover:underline hover:decoration-primary">Home</a>
-						</li>
-						<li>
-							<a href="" className="text-black hover:text-primary hover:underline hover:decoration-primary">Service</a>
-						</li>
-						<li>
-							<a href="" className="text-black hover:text-primary hover:underline hover:decoration-primary">About Us</a>
-						</li>
-						<li>
-							<a href="" className="text-black hover:text-primary hover:underline hover:decoration-primary">Blog</a>
-						</li>
-						<li>
-							<a href="" className="text-black hover:text-primary hover:underline hover:decoration-primary">Partner</a>
-						</li>
-						<li>
-							<a href="" className="text-black hover:text-primary hover:underline hover:decoration-primary">Contact Us</a>
-						</li>
+						{navItems.map((item, index) => (
+							<li key={index}>
+							<Link
+								to={item.path}
+								className={`hover:text-primary hover:underline hover:decoration-primary ${
+								location.pathname === item.path
+									? "text-primary font-medium"
+									: "text-black"
+								}`}
+							>
+								{item.name}
+							</Link>
+							</li>
+						))}
 					</ul>
 				</div>
 				<div>
