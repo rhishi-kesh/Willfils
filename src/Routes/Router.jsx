@@ -5,6 +5,7 @@ import { createBrowserRouter } from "react-router-dom";
 import Service from "../Pages/Service/Service";
 import About from "../Pages/About/About";
 import Blog from "../Pages/Blog/Blog";
+import Contact from "../Pages/Contact/Contact";
 
 const router = createBrowserRouter([
   // Main layout
@@ -26,10 +27,15 @@ const router = createBrowserRouter([
       //   index: true,
       //   element: <About />,
       // },
+      // {
+      //   // path: "/Service",
+      //   index: true,
+      //   element: <Blog />,
+      // },
       {
         // path: "/Service",
         index: true,
-        element: <Blog />,
+        element: <Contact />,
       },
     ],
   },
