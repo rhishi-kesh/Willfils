@@ -11,7 +11,15 @@ const HorizontalCard = ({
       
       <div className={`p-5 ${reverse ? "md:order-2" : "md:order-1"}`}>
         <h5 className="text-xl font-semibold">{title}</h5>
-        <p className="mt-3 md:mt-6 font-light">{description}</p>
+        <div className="mt-3 md:mt-6 font-light text-[#364153] space-y-3">
+          {Array.isArray(description) ? (
+            description.map((para, index) => (
+              <p key={index}>{para}</p>
+            ))
+          ) : (
+            <p>{description}</p>
+          )}
+        </div>
       </div>
 
       <div className={`${reverse ? "md:order-1" : "md:order-2"}`}>
