@@ -5,6 +5,7 @@ const VerticalCard = ({
   title = "Title",
   description = "Description",
   image,
+  showArrow = true,
 }) => {
   return (
     <div className="rounded-xl shadow-lg">
@@ -19,10 +20,10 @@ const VerticalCard = ({
       <div className={`p-5`}>
         <h6>{title}</h6>
         <p className="mt-2 font-light">{description}</p>
-        <a href="" className="flex justify-start mt-3 text-lg text-primary">
+        {showArrow && <a href="" className="flex justify-start mt-3 text-lg text-primary">
           <span className="me-3">Learn More </span>
           <Arrow/>
-        </a>
+        </a>}
       </div>
     </div>
   );

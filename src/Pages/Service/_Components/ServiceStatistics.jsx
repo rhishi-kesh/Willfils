@@ -7,7 +7,7 @@ const ServiceStatistics = () => {
   return (
      <section className="py-5 md:py-14">
       <Container>
-          <div className="shadow-lg w-full bg-white text-black mx-auto flex flex-col md:flex-row justify-between items-center gap-5 md:gap-3 px-10 py-4 rounded-lg -mt-12">
+          <div className="shadow-lg w-full bg-white border border-gray/10 text-black mx-auto flex flex-col md:flex-row justify-between items-center gap-5 md:gap-3 px-10 py-4 rounded-lg -mt-12">
                 <div>
                     <h3 className="mb-2 md:mb-4">500+</h3>
                     <p className="text-stone-400">Client Endpoints Secured</p>

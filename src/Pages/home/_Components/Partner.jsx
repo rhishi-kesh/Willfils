@@ -33,8 +33,8 @@ const Partner = () => {
                 width="90%"
                 align="center"
             />
-            <Slider partners={partners} />
         </Container>
+        <Slider partners={partners} />
     </section>
   );
 };
