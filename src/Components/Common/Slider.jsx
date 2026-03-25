@@ -7,7 +7,7 @@ const Slider = ({ partners = [] }) => {
     <div className="mt-8">
       <Swiper
         slidesPerView="auto"
-        spaceBetween={20}
+        spaceBetween={10}
         loop={true}
         speed={2000}
         autoplay={{
@@ -18,7 +18,7 @@ const Slider = ({ partners = [] }) => {
       >
         {partners.map((logo, index) => (
           <SwiperSlide key={index} className="w-auto!">
-            <div className="flex items-center justify-center px-6 py-3">
+            <div className="flex items-center justify-center px-2 py-3">
               <img
                 src={logo}
                 alt="partner"

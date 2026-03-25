@@ -2,6 +2,7 @@ import React from "react";
 import Home from "../Pages/home/Home";
 import RootLayout from "../Layout/MainLayout";
 import { createBrowserRouter } from "react-router-dom";
+import Service from "../Pages/Service/Service";
 
 const router = createBrowserRouter([
   // Main layout
@@ -9,9 +10,14 @@ const router = createBrowserRouter([
     path: "/",
     element: <RootLayout />,
     children: [
+      // {
+      //   index: true,
+      //   element: <Home />,
+      // },
       {
+        // path: "/Service",
         index: true,
-        element: <Home />,
+        element: <Service />,
       },
     ],
   },
