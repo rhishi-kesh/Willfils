@@ -1,10 +1,12 @@
 import React from "react";
+import Button from "./Button";
 
 const HorizontalCard = ({
   title = "Title",
   description = "Description",
   image,
   reverse = false,
+  isButton = false
 }) => {
   return (
     <div className="shadow-lg p-1 md:p-4 rounded-lg grid md:grid-cols-2 border border-stone-100 items-center gap-6">
@@ -20,6 +22,12 @@ const HorizontalCard = ({
             <p>{description}</p>
           )}
         </div>
+        {isButton && (<div className="mt-5">
+          <Button
+            text="Get AI Security Assessment"
+            variant="primary"
+          />
+        </div>)}
       </div>
 
       <div className={`${reverse ? "md:order-1" : "md:order-2"}`}>

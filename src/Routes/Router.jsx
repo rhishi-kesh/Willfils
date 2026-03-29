@@ -8,7 +8,8 @@ import Blog from "../Pages/Blog/Blog";
 import Contact from "../Pages/Contact/Contact";
 import SOCService from "../Pages/SOCService/SOCService";
 import SecurityService from "../Pages/SecurityService/SecurityService";
-import DevOpsConsulting from "../Pages/DevOpsConsulting/DevOpsConsulting";
+import DevOpsConsultingService from "../Pages/DevOpsConsultingService/DevOpsConsultingService";
+import AIPoweredService from "../Pages/AIPoweredService/AIPoweredService";
 
 const router = createBrowserRouter([
   // Main layout
@@ -38,8 +39,12 @@ const router = createBrowserRouter([
       },
       {
         path: "/service",
-        element: <DevOpsConsulting />,
+        element: <AIPoweredService />,
       },
+      // {
+      //   path: "/service",
+      //   element: <DevOpsConsultingService />,
+      // },
       // {
       //   path: "/service",
       //   element: <SecurityService />,

@@ -147,7 +147,7 @@ const technology = [
     }
 ];
 
-const DevOpsConsulting = () => {
+const DevOpsConsultingService = () => {
   return (
     <>
       <Hero title = "DevOps Consulting With Security Built-In" description = "Transform your software delivery with secure, automated CI/CD pipelines, cloud-native infrastructure, and DevSecOps best practices. Deploy 10x faster with confidence." />
@@ -237,4 +237,4 @@ const DevOpsConsulting = () => {
   );
 };
 
-export default DevOpsConsulting;
+export default DevOpsConsultingService;

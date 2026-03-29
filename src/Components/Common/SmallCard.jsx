@@ -4,6 +4,7 @@ const SmallCard = ({
   title = "Title",
   description = "Description",
   icon,
+  step,
   color,
   index = 0,
 }) => {
@@ -22,9 +23,10 @@ const SmallCard = ({
       }`}></div>
 
       <div className={`px-4 text-start ${
-        isEven ? "pt-18 pb-25" : "pt-25 pb-18"
+        isEven ? "pt-18 pb-25" : "pt-25 pb-15"
       }`}>
-        <img src={icon} alt="" className="my-4" />
+        {icon && (<img src={icon} alt="" className="my-4" />) }
+        {step && (<p className="text-3xl! mb-2 font-bold">{step}</p>)}
         <h6 className="text-xl font-medium">{title}</h6>
         <hr className="my-4" />
         <p className="text-sm">{description}</p>
