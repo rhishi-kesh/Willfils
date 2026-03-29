@@ -8,9 +8,10 @@ const ServiceCard = (
         description = "24/7 security operations centre monitoring...",
         image,
         step = null,
-        benefits = [],       // array
-        showBenefits = true, // condition
-        showButton = true,   // condition
+        benefits = [],  
+        showBenefits = true,
+        showButton = true, 
+        benefitText = true,
         buttonText = "Learn More",
         link = "#",
     }
@@ -33,8 +34,8 @@ const ServiceCard = (
 
         {showBenefits && benefits.length > 0 && (
         <div className="py-1">
-            <p className="font-medium">Key Benefits</p>
-            <ul className="my-2">
+            {benefitText && (<p className="font-medium">Key Benefits</p>)}
+            <ul className="my-2 text-start">
                 {benefits.map((item, index) => (
                 <li key={index} className="flex justify-start gap-2 text-gray font-light my-2">
                     <span>
