@@ -7,6 +7,7 @@ const ServiceCard = (
         title = "Managed SOC Service",
         description = "24/7 security operations centre monitoring...",
         image,
+        step = null,
         benefits = [],       // array
         showBenefits = true, // condition
         showButton = true,   // condition
@@ -15,10 +16,16 @@ const ServiceCard = (
     }
 ) => {
   return (
-    <div className="rounded-xl shadow-lg p-5 text-center">
-      <div className="flex justify-center">
+    <div className="rounded-xl shadow-lg p-5 text-center border border-gray-100">
+      {image && (<div className="flex justify-center">
         <img src={image} alt={title} className="h-12 w-auto" />
-      </div>
+      </div>)}
+
+      {step && (
+        <div className="w-12 h-12 bg-secondary-v2 text-white rounded-lg flex items-center justify-center font-bold mx-auto text-2xl">
+          {step}
+        </div>
+      )}
 
       <div>
         <h6 className="mt-5 mb-3">{title}</h6>

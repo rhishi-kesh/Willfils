@@ -17,6 +17,7 @@ const Hero = (
             <h2 className="text-3xl md:text-7xl font-medium">{title}</h2>
             <p className="text-lg py-4 md:py-8 text-white! w-full md:w-[70%] mx-auto">{description}</p>
           </div>
+          
       </Container>
     </header>
   );
