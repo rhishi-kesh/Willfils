@@ -1,5 +1,5 @@
 import React from "react";
-import { Arrow, Check } from "../../Shared/SVG/SvgContainer";
+import { Arrow, Check, Share } from "../../Shared/SVG/SvgContainer";
 import Icon from "../../assets/shild.png"
 
 const ServiceCard = (
@@ -14,12 +14,15 @@ const ServiceCard = (
         benefitText = true,
         buttonText = "Learn More",
         link = "#",
+        is_visitSite = false,
+        visitSiteButtonText = "Visit Website",
+        visitSiteLink = "#"
     }
 ) => {
   return (
     <div className="rounded-xl shadow-lg p-5 text-center border border-gray-100">
       {image && (<div className="flex justify-center">
-        <img src={image} alt={title} className="h-12 w-auto" />
+        <img src={image} alt={title} className={is_visitSite ? "h-15 w-auto" : "h-12 w-auto"} />
       </div>)}
 
       {step && (
@@ -54,6 +57,12 @@ const ServiceCard = (
         <a href={link} className="flex justify-center mt-3 text-lg text-primary">
           <span className="me-2">{buttonText}</span>
           <Arrow/>
+        </a>
+        )}
+        {is_visitSite && (
+        <a href={visitSiteLink} className="p-2 rounded-lg flex justify-center items-center gap-4 text-lg hover:scale-105 cursor-pointer bg-linear-to-b from-primary to-primary-v2 text-white">
+          <span className="me-2">{visitSiteButtonText}</span>
+          <Share/>
         </a>
         )}
       </div>
