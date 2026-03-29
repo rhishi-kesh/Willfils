@@ -8,6 +8,7 @@ import Blog from "../Pages/Blog/Blog";
 import Contact from "../Pages/Contact/Contact";
 import SOCService from "../Pages/SOCService/SOCService";
 import SecurityService from "../Pages/SecurityService/SecurityService";
+import DevOpsConsulting from "../Pages/DevOpsConsulting/DevOpsConsulting";
 
 const router = createBrowserRouter([
   // Main layout
@@ -37,8 +38,12 @@ const router = createBrowserRouter([
       },
       {
         path: "/service",
-        element: <SecurityService />,
+        element: <DevOpsConsulting />,
       },
+      // {
+      //   path: "/service",
+      //   element: <SecurityService />,
+      // },
       // {
       //   path: "/service",
       //   element: <SOCService />,
