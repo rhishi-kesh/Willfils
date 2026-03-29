@@ -19,6 +19,7 @@ const services = [
     ],
     showBenefits: true,
     showButton: true,
+    link: "/service/soc"
   },
   {
     title: "DevOps Consulting",
@@ -32,6 +33,7 @@ const services = [
     ],
     showBenefits: true,
     showButton: true,
+    link: "/service/devops-consulting"
   },
   {
     title: "AI-Powered Security Solutions",
@@ -45,6 +47,7 @@ const services = [
     ],
     showBenefits: true,
     showButton: true,
+    link: "/service/ai-powered"
   },
   {
     title: "Security Services",
@@ -58,6 +61,7 @@ const services = [
     ],
     showBenefits: true,
     showButton: true,
+    link: "/service/security"
   },
   {
     title: "Partner Solution Integration",
@@ -71,6 +75,7 @@ const services = [
     ],
     showBenefits: true,
     showButton: true,
+    link: "/partner"
   },
 ];
 

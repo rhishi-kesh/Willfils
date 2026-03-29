@@ -14,8 +14,8 @@ const Hero = () => {
             <h2 className="text-3xl md:text-8xl font-medium">Secure Your Business with Advanced AI</h2>
             <p className="text-lg py-4 md:py-8 text-white!">Global New Tech offers managed SOC, AI-driven cybersecurity, and DevOps solutions to keep your business secure.</p>
             <div className="flex flex-col md:flex-row justify-center items-center gap-3 md:gap-5">
-                <Button text="Get Protected Now"/>
-                <Button text="Explore Our Service" variant="secondary"/>
+                <Button text="Get Protected Now" to="/contact"/>
+                <Button text="Explore Our Service" variant="secondary" to="/service"/>
             </div>
             <div className="mt-8 flex flex-col md:flex-row justify-center items-center gap-2 md:gap-12">
                 <p className="flex gap-2 text-white!">

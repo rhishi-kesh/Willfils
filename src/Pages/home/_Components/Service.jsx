@@ -7,6 +7,7 @@ import Icon1 from "../../../assets/shild.png";
 import Icon2 from "../../../assets/power.png";
 import Icon3 from "../../../assets/brain.png";
 import Icon4 from "../../../assets/Lock.png";
+import Button from "../../../Components/Common/Button";
 
 const data = [
   {
@@ -55,6 +56,9 @@ const Service = () => {
               {data.map((item, index) => (
                 <SmallCard key={index} {...item} index={index} />
               ))}
+            </div>
+            <div className="flex justify-center mt-10">
+					    <Button text="Explore All Service" to="/service"/>
             </div>
         </Container>
     </section>

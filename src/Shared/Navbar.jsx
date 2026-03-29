@@ -21,7 +21,9 @@ const Navbar = () => {
       <Container>
         <div className="flex items-center justify-between px-5 py-4 rounded-xl bg-white/80">
           <div>
+			<Link to="/">
             <img src={Logo} alt="Logo" className="w-20" />
+			</Link>
           </div>
           <div className="absolute md:static w-full left-0 top-0 z-60 ">
             <div className="flex flex-col md:flex-row justify-start md:justify-end gap-8 md:gap-50 items-start md:items-center w-70 md:w-full h-screen md:h-auto bg-white md:bg-transparent ps-8 relative">
@@ -50,7 +52,7 @@ const Navbar = () => {
 					</ul>
 				</div>
 				<div>
-					<Button/>
+					<Button to="/contact"/>
 				</div>
 			</div>
           </div>

@@ -159,7 +159,7 @@ const logos = [
 const Partner = () => {
   return (
     <>
-      <Hero title = "Blog & Articles" description = "Stay informed about the latest cybersecurity trends, threats, and solutions from our team of security experts." />
+      <Hero title = "Powered by the World's Best Security Platforms" description = "We integrate, deploy, and manage enterprise-grade solutions from Cisco, Splunk, M365, SentinelOne, CrowdStrike, Proofpoint, and Forcepoint—creating a unified security ecosystem with no gaps in coverage." />
       <Container>
         <div className="mx-auto w-full md:w-[70%]">
             <Slider partners={logos} blur={true} />

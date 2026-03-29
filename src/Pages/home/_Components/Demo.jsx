@@ -11,7 +11,7 @@ const Demo = () => {
                 <h3 className="text-white!">Ready to Transform Your Business?</h3>
                 <p className="text-white! mt-5 mb-10 font-light">Let's discuss how we can help you achieve your technology goals</p>
                 <div className="flex justify-center items-center">
-                    <Button text="Request a demo" variant="secondary" showArrow={false}/>
+                    <Button text="Request a demo" variant="secondary" showArrow={false} to="/contact"/>
                 </div>
             </div>
         </Container>

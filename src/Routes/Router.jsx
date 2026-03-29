@@ -22,10 +22,10 @@ const router = createBrowserRouter([
         index: true,
         element: <Home />,
       },
-      // {
-      //   path: "/service",
-      //   element: <Service />,
-      // },
+      {
+        path: "/service",
+        element: <Service />,
+      },
       {
         path: "/about",
         element: <About />,
@@ -39,25 +39,25 @@ const router = createBrowserRouter([
         element: <Contact />,
       },
       {
-        path: "/service",
+        path: "/partner",
         element: <Partner />,
       },
-      // {
-      //   path: "/service",
-      //   element: <AIPoweredService />,
-      // },
-      // {
-      //   path: "/service",
-      //   element: <DevOpsConsultingService />,
-      // },
-      // {
-      //   path: "/service",
-      //   element: <SecurityService />,
-      // },
-      // {
-      //   path: "/service",
-      //   element: <SOCService />,
-      // },
+      {
+        path: "/service/ai-powered",
+        element: <AIPoweredService />,
+      },
+      {
+        path: "/service/devops-consulting",
+        element: <DevOpsConsultingService />,
+      },
+      {
+        path: "/service/security",
+        element: <SecurityService />,
+      },
+      {
+        path: "/service/soc",
+        element: <SOCService />,
+      },
     ],
   },
   

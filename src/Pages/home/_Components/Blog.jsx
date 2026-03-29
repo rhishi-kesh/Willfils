@@ -41,6 +41,7 @@ const Blog = () => {
                     title={blog.title}
                     description={blog.description}
                     image={blog.img}
+                      to="/blogs"
                     />
                 ))}
             </div>

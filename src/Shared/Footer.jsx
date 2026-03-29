@@ -2,6 +2,7 @@ import React from "react";
 import Container from "./Container";
 import Logo from "../assets/footer_logo.png"
 import { Facebook, Instagram, Location, Message, Phone, Twitter } from "./SVG/SvgContainer";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -19,13 +20,13 @@ const Footer = () => {
                 </div>
               </div>
               <div className="mt-8 flex justify-start items-center gap-5">
-                <a href="">
+                <a href="" _blank="true">
                     <Facebook/>
                 </a>
-                <a href="">
+                <a href="" _blank="true">
                     <Instagram/>
                 </a>
-                <a href="">
+                <a href="" _blank="true">
                     <Twitter/>
                 </a>
               </div>
@@ -34,16 +35,16 @@ const Footer = () => {
             <p className="text-white! text-xl!">Quick Links</p>
             <ul className="mt-5 flex flex-col gap-4 text-white font-light">
               <li>
-                <a href="">Service</a>
+                <Link to="/service">Service</Link>
               </li>
               <li>
-                <a href="">About</a>
+                <Link to="/about">About</Link>
               </li>
               <li>
-                <a href="">Blog</a>
+                <Link to="/blogs">Blog</Link>
               </li>
               <li>
-                <a href="">Partner</a>
+                <Link to="/partner">Partner</Link>
               </li>
             </ul>
           </div>
@@ -51,13 +52,16 @@ const Footer = () => {
             <p className="text-white! text-xl!">Service</p>
             <ul className="mt-5 flex flex-col gap-4 text-white font-light">
               <li>
-                <a href="">Managed SOC</a>
+                <Link to="/service/soc">Managed SOC Service</Link>
               </li>
               <li>
-                <a href="">Security Service</a>
+                <Link to="/service/security">Security Service</Link>
               </li>
               <li>
-                <a href="">AI/ML Solutions</a>
+                <Link to="/service/ai-powered">AI/ML Solutions Service</Link>
+              </li>
+              <li>
+                <Link to="/service/devops-consulting">DevOps Consulting Service</Link>
               </li>
             </ul>
           </div>

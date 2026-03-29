@@ -1,6 +1,7 @@
 import React from "react";
 import { Arrow, Check, Share } from "../../Shared/SVG/SvgContainer";
 import Icon from "../../assets/shild.png"
+import { Link } from "react-router-dom";
 
 const ServiceCard = (
     {
@@ -54,13 +55,13 @@ const ServiceCard = (
         )}
 
         {showButton && (
-        <a href={link} className="flex justify-center mt-3 text-lg text-primary">
+        <Link to={link} className="flex justify-center mt-3 text-lg text-primary">
           <span className="me-2">{buttonText}</span>
           <Arrow/>
-        </a>
+        </Link>
         )}
         {is_visitSite && (
-        <a href={visitSiteLink} className="p-2 rounded-lg flex justify-center items-center gap-4 text-lg hover:scale-105 cursor-pointer bg-linear-to-b from-primary to-primary-v2 text-white">
+        <a target="_blank" href={visitSiteLink} className="p-2 rounded-lg flex justify-center items-center gap-4 text-lg hover:scale-105 cursor-pointer bg-linear-to-b from-primary to-primary-v2 text-white">
           <span className="me-2">{visitSiteButtonText}</span>
           <Share/>
         </a>

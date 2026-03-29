@@ -1,4 +1,5 @@
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Arrow } from "../../Shared/SVG/SvgContainer"
 
 const Button = ({
@@ -6,6 +7,7 @@ const Button = ({
     variant = "primary", // primary | secondary
     showArrow = true,
     className = "",
+    to = "/"
     }) => {
 
     const variants = {
@@ -14,11 +16,11 @@ const Button = ({
     };
 
     return (
-        <button className={`px-6 py-4 rounded-lg flex items-center gap-4 text-lg hover:scale-105 cursor-pointer ${variants[variant] || ""}
+        <Link to={to} className={`px-6 py-4 rounded-lg flex items-center gap-4 text-lg hover:scale-105 cursor-pointer ${variants[variant] || ""}
         ${className}`}>
-           <span>{text}</span>
-           {showArrow && <Arrow />}
-        </button>
+            <span>{text}</span>
+            {showArrow && <Arrow />}
+        </Link>
     );
 };
 
