@@ -16,7 +16,7 @@ const Button = ({
     };
 
     return (
-        <Link to={to} className={`px-6 py-4 rounded-lg flex items-center gap-4 text-lg hover:scale-105 cursor-pointer ${variants[variant] || ""}
+        <Link to={to} className={`px-3 md:px-4 py-2 md:py-3 lg:px-6 lg:py-4 rounded-lg flex items-center gap-4 text-sm md:text-lg hover:scale-105 cursor-pointer ${variants[variant] || ""}
         ${className}`}>
             <span>{text}</span>
             {showArrow && <Arrow />}

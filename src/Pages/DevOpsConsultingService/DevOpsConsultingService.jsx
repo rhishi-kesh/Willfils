@@ -152,7 +152,7 @@ const DevOpsConsultingService = () => {
     <>
       <Hero title = "DevOps Consulting With Security Built-In" description = "Transform your software delivery with secure, automated CI/CD pipelines, cloud-native infrastructure, and DevSecOps best practices. Deploy 10x faster with confidence." />
 
-      <div className="shadow-lg w-full md:w-[70%] bg-white text-black mx-auto flex flex-col md:flex-row justify-between items-center gap-5 md:gap-3 px-10 py-4 rounded-lg -mt-15 relative z-10">
+      <div className="shadow-lg w-full lg:w-[70%] bg-white text-black mx-auto flex flex-col md:flex-row justify-between items-center gap-5 md:gap-3 px-10 py-4 rounded-lg -mt-5 md:-mt-15 relative z-10">
             <div className="text-center">
                 <h3 className="mb-2 md:mb-4">10x</h3>
                 <p className="text-black! font-medium">Security Coverage</p>
@@ -176,7 +176,7 @@ const DevOpsConsultingService = () => {
         </div>
         
         <Container>
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-10">
                 <SectionTitle
                 title="Our DevOps Service Offerings"
                 description="End-to-end DevOps solutions that accelerate delivery while maintaining security and compliance"
@@ -185,13 +185,13 @@ const DevOpsConsultingService = () => {
             />
             </div>
 
-            <div className="block md:grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {devOpsServices.map((item, index) => (
                     <ServiceCard key={index} {...item} />
                 ))}
             </div>
 
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-10">
                 <SectionTitle
                 title="Our DevOps Implementation Process"
                 description="A proven methodology to transform your development and operations"
@@ -200,13 +200,13 @@ const DevOpsConsultingService = () => {
             />
             </div>
 
-            <div className="block md:grid grid-cols-1 md:grid-cols-5 gap-3">
+            <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {devOpsProcess.map((item, index) => (
                     <ServiceCard key={index} {...item} />
                 ))}
             </div>
 
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-10">
                 <SectionTitle
                 title="Technologies We Specialize In"
                 description="Industry-leading tools and platforms for modern DevOps"
@@ -220,7 +220,7 @@ const DevOpsConsultingService = () => {
         <TechnologySlider technology={technology} />
 
         <Container>
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-10">
                 <SectionTitle
                 title="Schedule Your DevOps Consultation"
                 description="Our DevOps experts will evaluate your current processes and design a tailored solution for your organization."

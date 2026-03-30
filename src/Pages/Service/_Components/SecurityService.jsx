@@ -116,7 +116,7 @@ const services = [
 
 const SecurityService = () => {
   return (
-    <section className="py-5 md:py-14">
+    <section className="py-5 lg:py-14">
         <Container>
             <SectionTitle
                 title="Comprehensive Security Services"
@@ -124,7 +124,7 @@ const SecurityService = () => {
                 width="65%"
                 align="center"
             />
-            <div className="block md:grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {services.map((item, index) => (
                     <ServiceCard key={index} {...item} />
                 ))}

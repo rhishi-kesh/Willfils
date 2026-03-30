@@ -12,7 +12,7 @@ const SmallCard = ({
 
   return (
     <div
-      className={`bg-white relative w-full text-start`}
+      className={`bg-white relative w-full text-start mt-3 shadow-lg lg:shadow-none rounded-2xl lg:rounded-none`}
     >
       {isEven && (
         <div style={{ backgroundColor: color }} className={`p-6 w-full rounded-tl-2xl rounded-tr-2xl`}></div>

@@ -21,7 +21,7 @@ const ServiceCard = (
     }
 ) => {
   return (
-    <div className="rounded-xl shadow-lg p-5 text-center border border-gray-100">
+    <div className="rounded-xl shadow-lg p-5 text-center border border-gray-100 mt-5 md:mt-0">
       {image && (<div className="flex justify-center">
         <img src={image} alt={title} className={is_visitSite ? "h-15 w-auto" : "h-12 w-auto"} />
       </div>)}
@@ -41,7 +41,7 @@ const ServiceCard = (
             {benefitText && (<p className="font-medium">Key Benefits</p>)}
             <ul className="my-2 text-start">
                 {benefits.map((item, index) => (
-                <li key={index} className="flex justify-start gap-2 text-gray font-light my-2">
+                <li key={index} className="flex justify-start gap-2 text-gray font-light my-2 text-sm md:text-md">
                     <span>
                         <Check/>
                     </span>

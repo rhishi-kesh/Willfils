@@ -43,7 +43,7 @@ const Testimonial = () => {
                 width="40%"
                 align="center"
             />
-            <div className="mt-8 flex flex-col md:flex-row justify-between items-center gap-5">
+            <div className="mt-8 flex flex-col lg:flex-row justify-between items-center gap-5">
               {reviews.map((item, index) => (
                 <TestimonialCard key={index} {...item} />
               ))}

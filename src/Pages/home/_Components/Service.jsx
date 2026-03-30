@@ -52,7 +52,7 @@ const Service = () => {
                 width="50%"
                 align="center"
             />
-            <div className="flex flex-col md:flex-row justify-between items-center mt-12">
+            <div className="flex flex-col lg:flex-row justify-between items-center mt-0 lg:mt-12">
               {data.map((item, index) => (
                 <SmallCard key={index} {...item} index={index} />
               ))}

@@ -7,7 +7,7 @@ import SectionTitle from "../../../Components/Common/SectionTitle";
 
 const About = () => {
   return (
-    <section className="pt-45 md:pt-30">
+    <section className="pt-12 md:pt-30">
         <Container>
             <SectionTitle
                 title="About Us"

@@ -7,7 +7,7 @@ import ContactForm from "../../../Components/Common/ContactForm";
 
 const Contact = () => {
   return (
-     <section className="py-5 md:py-14">
+     <section className="py-5 lg:py-14">
       <Container>
           <SectionTitle
                 title="Why Choose Our Security Services"

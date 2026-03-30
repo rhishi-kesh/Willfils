@@ -165,7 +165,7 @@ const Partner = () => {
             <Slider partners={logos} blur={true} />
         </div>
 
-        <div className="mt-25 mb-10">
+        <div className="mt-10 lg:mt-25 mb-5 md:mb-10">
             <SectionTitle
                 title="Our Trusted Partners"
                 description="We collaborate with industry leaders to deliver comprehensive security solutions for your business."
@@ -174,13 +174,13 @@ const Partner = () => {
             />
         </div>
 
-        <div className="block md:grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {partners.map((item, index) => (
                 <ServiceCard key={index} {...item} />
             ))}
         </div>
 
-        <div className="">
+        <div className="w-full">
             <Demo/>
         </div>
       </Container>

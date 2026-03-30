@@ -158,7 +158,7 @@ const SecurityService = () => {
     <>
       <Hero title = "Comprehensive Security Services" description = "Protect every layer of your organization with enterprise-grade security solutions. From identity management to cloud security, we provide complete coverage." />
 
-      <div className="shadow-lg w-full md:w-[70%] bg-white text-black mx-auto flex flex-col md:flex-row justify-between items-center gap-5 md:gap-3 px-10 py-4 rounded-lg -mt-15 relative z-10">
+      <div className="shadow-lg w-full lg:w-[70%] bg-white text-black mx-auto flex flex-col md:flex-row justify-between items-center gap-5 md:gap-3 px-10 py-4 rounded-lg -mt-5 md:-mt-15 relative z-10">
             <div className="text-center">
                 <h3 className="mb-2 md:mb-4">100%</h3>
                 <p className="text-black! font-medium">Security Coverage</p>
@@ -182,7 +182,7 @@ const SecurityService = () => {
         </div>
         
         <Container>
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-10">
                 <SectionTitle
                 title="Our Security Service Portfolio"
                 description="Comprehensive security monitoring and response capabilities designed to protect your organization from evolving cyber threats."
@@ -191,13 +191,13 @@ const SecurityService = () => {
             />
             </div>
 
-            <div className="block md:grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {securityServices.map((item, index) => (
                     <ServiceCard key={index} {...item} />
                 ))}
             </div>
 
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-10">
                 <SectionTitle
                 title="Why Choose Our Security Services"
                 description="Expert-led security implementation and management that protects your business 24/7"
@@ -206,13 +206,13 @@ const SecurityService = () => {
             />
             </div>
 
-            <div className="block md:grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
                 {securityBenefits.map((item, index) => (
                     <ServiceCard key={index} {...item} />
                 ))}
             </div>
 
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-5 lg:mb-10">
                 <SectionTitle
                 title="Start Your Security Assessment"
                 description="Our security experts will evaluate your current posture and recommend the best solutions for your needs."

@@ -46,10 +46,10 @@ const Blog = () => {
     <>
       <Hero title = "Blog & Articles" description = "Stay informed about the latest cybersecurity trends, threats, and solutions from our team of security experts." />
       <Container>
-        <div className="text-center mt-15">
+        <div className="text-center mt-5 lg:mt-15">
             <h4 className="font-bold">Our largest News Blog</h4>
         </div>
-        <div className="my-10 md:my-20 flex flex-col gap-25">
+        <div className="my-5 md:mt-10 md:my-20 flex flex-col gap-5 lg:gap-25">
             {blogs.map((blog, index) => (
                 <HorizontalCard key={index} {...blog} />
             ))}

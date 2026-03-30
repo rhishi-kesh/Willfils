@@ -42,7 +42,7 @@ const Navbar = () => {
 	];
 
   return (
-    <nav className="relative md:fixed top-0 md:top-12 left-0 w-full z-50 ">
+    <nav className="relative lg:fixed top-0 lg:top-12 left-0 w-full z-50 ">
       <Container>
         <div
           className={`flex items-center justify-between px-5 py-4 rounded-xl transition-all duration-300
@@ -58,19 +58,19 @@ const Navbar = () => {
 			</Link>
           </div>
           <div
-			className={`absolute md:static top-0 z-60 transition-all duration-300 w-full ${
+			className={`absolute lg:static top-0 z-60 transition-all duration-300 w-full ${
 				isOpen ? "-left-5" : "-left-160"
 			}`}
 			>
-            <div className="flex flex-col md:flex-row justify-start md:justify-end gap-8 md:gap-50 items-start md:items-center w-70 md:w-full h-screen md:h-auto bg-white md:bg-transparent ps-8 relative">
-				<button className="block md:hidden absolute right-8 top-8 cursor-pointer p-1 border rounded-full" onClick={() => setIsOpen(false)}>
+            <div className="flex flex-col lg:flex-row justify-start lg:justify-end gap-8 lg:gap-50 items-start lg:items-center w-70 lg:w-full h-screen lg:h-auto bg-white lg:bg-transparent ps-8 relative">
+				<button className="block lg:hidden absolute right-8 top-8 cursor-pointer p-1 border rounded-full" onClick={() => setIsOpen(false)}>
 					<Close />
 				</button>
-				<div className="block md:hidden mt-15">
+				<div className="block lg:hidden mt-15">
 					<img src={Logo} alt="Logo" className="w-20" />
 				</div>
 				<div>
-					<ul className="flex flex-col md:flex-row justify-end gap-3 md:gap-8 text-lg">
+					<ul className="flex flex-col lg:flex-row justify-end gap-3 lg:gap-8 text-lg">
 						{navItems.map((item, index) => (
 							<li key={index}>
 							<Link
@@ -93,7 +93,7 @@ const Navbar = () => {
 				</div>
 			</div>
           </div>
-		  <div className="block md:hidden mb-0 pb-0">
+		  <div className="block lg:hidden mb-0 pb-0">
 			<button className="mb-0 pb-0 mt-2 cursor-pointer p-1" onClick={() => setIsOpen(true)}>
 				<Hamburger/>
 			</button>

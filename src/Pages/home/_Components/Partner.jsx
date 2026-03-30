@@ -25,7 +25,7 @@ const partners = [
 
 const Partner = () => {
   return (
-    <section className="pt-5 md:py-10">
+    <section className="pt-0 lg:py-10">
         <Container>
             <SectionTitle
                 title="Our Trusted Partner Ecosystem"

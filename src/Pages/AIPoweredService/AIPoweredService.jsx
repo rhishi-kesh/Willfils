@@ -75,7 +75,7 @@ const AIPoweredService = () => {
     <>
       <Hero title = "AI-Powered Cybersecurity: The Future of Defence" description = "Harness the power of Artificial Intelligence and Machine Learning to move beyond traditional defense and build a predictive, autonomous, and resilient security posture." />
 
-      <div className="shadow-lg w-full md:w-[70%] bg-white text-black mx-auto flex flex-col md:flex-row justify-between items-center gap-5 md:gap-3 px-10 py-4 rounded-lg -mt-15 relative z-10">
+      <div className="shadow-lg w-full lg:w-[70%] bg-white text-black mx-auto flex flex-col md:flex-row justify-between items-center gap-5 md:gap-3 px-10 py-4 rounded-lg -mt-5 md:-mt-15  relative z-10">
             <div className="text-center">
                 <h3 className="mb-2 md:mb-4">95%</h3>
                 <p className="text-stone-400 text-sm!">Reduction in False Positives</p>
@@ -95,7 +95,7 @@ const AIPoweredService = () => {
         </div>
         
         <Container>
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-10">
                 <HorizontalCard 
                     title="From Reactive to Predictive Security"
                     description={["Traditional, signature-based security tools can't keep up with the volume and sophistication of modern cyber threats. Attackers are using automation and AI to launch novel attacks at an unprecedented scale. To win this fight, you need a smarter defence.","Our AI/ML solutions transform your security operations, enabling you to anticipate attacks, automate responses, and focus your human experts on the most critical threats. We turn your security data from a liability into your most powerful defensive asset."]}
@@ -105,7 +105,7 @@ const AIPoweredService = () => {
                 />
             </div>
 
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-10">
                 <SectionTitle
                 title="Our AI-Driven Security Process"
                 description="A continuous, intelligent loop that gets smarter over time."
@@ -114,13 +114,13 @@ const AIPoweredService = () => {
             />
             </div>
 
-            <div className="flex flex-col md:flex-row justify-between items-center mt-12">
+            <div className="flex flex-col lg:flex-row justify-between items-center mt-12">
               {data.map((item, index) => (
                 <SmallCard key={index} {...item} index={index} />
               ))}
             </div>
 
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-10">
                 <SectionTitle
                     title="Our AI & Machine Learning Capabilities"
                     description="We deliver a suite of intelligent security services designed to protect every layer of your organization."
@@ -129,13 +129,13 @@ const AIPoweredService = () => {
                 />
             </div>
 
-            <div className="block md:grid grid-cols-1 md:grid-cols-4 gap-5">
+            <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {AIcapabilities.map((item, index) => (
                     <ServiceCard key={index} {...item} />
                 ))}
             </div>
 
-            <div className="mt-25 mb-10">
+            <div className="mt-10 lg:mt-25 mb-10">
                 <SectionTitle
                     title="Harness the Power of AI"
                     description="Schedule a demo to see how our AI/ML security solutions can protect your organization from the next wave of cyber threats."

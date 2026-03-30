@@ -34,7 +34,7 @@ const Blog = () => {
                 width="90%"
                 align="center"
             />
-            <div className="mt-8 flex flex-col md:flex-row justify-between items-center gap-5">
+            <div className="mt-8 flex flex-col lg:flex-row justify-between items-center gap-5">
                 {blogs.map((blog, index) => (
                     <VerticalCard
                     key={index}

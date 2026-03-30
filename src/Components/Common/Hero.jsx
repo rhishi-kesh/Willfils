@@ -10,11 +10,11 @@ const Hero = (
   }
 ) => {
   return (
-    <header className="hero-bg text-center relative bg-cover bg-bottom text-white"
+    <header className="hero-bg text-center relative bg-cover bg-position-[23%] md:bg-bottom text-white"
   style={{ backgroundImage: `url(${HeroBG})` }}>
       <Container>
-          <div className="py-20 md:pt-60 pb-40">
-            <h2 className="text-3xl md:text-7xl font-medium">{title}</h2>
+          <div className="py-10 lg:py-20 lg:pt-60 pb-10 lg:pb-40">
+            <h2 className="text-3xl md:text-5xl lg:text-7xl font-medium">{title}</h2>
             <p className="text-lg py-4 md:py-8 text-white! w-full md:w-[70%] mx-auto">{description}</p>
           </div>
           
