@@ -1,5 +1,4 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { axiosSecure } from "./useAxiosSecure";
 import { axiosPublic } from "./useAxiosPublic";
 
 export default function useClientApi({

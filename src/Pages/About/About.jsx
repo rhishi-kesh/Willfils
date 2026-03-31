@@ -151,6 +151,7 @@ const About = () => {
                 width="80%"
                 align="center"
             />
+            
             <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-5 md:mt-10 mb-10">
                 {coreValue.map((item, index) => (
                     <ServiceCard key={index} {...item} />
@@ -178,16 +179,17 @@ const About = () => {
             </div>
         </div>
       </Container>
+
         <div className="my-10 lg:my-20">
           <Container>
-          <SectionTitle
-                title="Our Trusted Partner Ecosystem"
-                description="We integrate and resell solutions from industry-leading cybersecurity vendors to provide you with a best-in-class, unified security posture."
-                width="80%"
-                align="center"
+            <SectionTitle
+                  title="Our Trusted Partner Ecosystem"
+                  description="We integrate and resell solutions from industry-leading cybersecurity vendors to provide you with a best-in-class, unified security posture."
+                  width="80%"
+                  align="center"
             />
-            </Container>
-            <Slider partners={partners} />
+          </Container>
+          <Slider partners={partners} />
         </div>
     </>
   );

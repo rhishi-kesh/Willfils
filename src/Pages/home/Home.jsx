@@ -6,12 +6,17 @@ import Partner from "./_Components/Partner";
 import Blog from "./_Components/Blog";
 import Testimonial from "./_Components/Testimonial";
 import Demo from "./_Components/Demo";
+import { useGetHomePage } from "../../Hooks/api/cms_api";
 
 const Home = () => {
+    const {data, isPending} = useGetHomePage();
+    const heroData = data?.data?.hero_section;
+    const aboutData = data?.data?.about_section;
+    
   return (
     <>
-      <Hero />
-      <About />
+      <Hero heroData={heroData} />
+      <About aboutData={aboutData} />
       <Service />
       <Partner/>
       <Blog/>
