@@ -6,6 +6,7 @@ import Button from "../../../Components/Common/Button";
 import { Check } from "../../../Shared/SVG/SvgContainer";
 
 const Hero = () => {
+    
   return (
     <header className="hero-bg h-screen md:h-130 lg:h-screen text-center relative bg-cover bg-bottom text-white"
   style={{ backgroundImage: `url(${HeroBG})` }}>
