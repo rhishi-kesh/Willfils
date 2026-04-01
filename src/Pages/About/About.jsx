@@ -108,89 +108,89 @@ const partners = [
 const About = () => {
   return (
     <>
-      <Hero title = "About Global Tech" description = "Global New Tech has been at the forefront of cybersecurity innovation, providing managed SOC services, AI-powered solutions, and DevOps consulting to organizations worldwide." />
+      <Hero title="About Global Tech" description="Global New Tech has been at the forefront of cybersecurity innovation, providing managed SOC services, AI-powered solutions, and DevOps consulting to organizations worldwide." />
       <Container>
         <div className="block md:grid grid-cols-1 md:grid-cols-2 gap-5 mt-10 md:mt-15 mb-10">
-            {contents.map((item, index) => (
-                <ServiceCard key={index} {...item} />
-            ))}
+          {contents.map((item, index) => (
+            <ServiceCard key={index} {...item} />
+          ))}
         </div>
 
         <div className="shadow-lg w-full bg-white border border-gray/10 text-black mx-auto flex flex-col md:flex-row justify-between items-center gap-5 md:gap-3 px-10 py-4 rounded-lg text-center">
-                <div>
-                    <h3 className="mb-2 md:mb-4">500+</h3>
-                    <p className="text-stone-400">Client Endpoints Secured</p>
-                </div>
-                <div>
-                    <h3 className="mb-2 md:mb-4">99.9%</h3>
-                    <p className="text-stone-400">Uptime Achieve</p>
-                </div>
-                <div>
-                    <h3 className="mb-2 md:mb-4">{"50M+"}</h3>
-                    <p className="text-stone-400">Events Analysed Daily</p>
-                </div>
-                <div>
-                    <h3 className="mb-2 md:mb-4">{"<5min"}</h3>
-                    <p className="text-stone-400">Average Response Time</p>
-                </div>
+          <div>
+            <h3 className="mb-2 md:mb-4">500+</h3>
+            <p className="text-stone-400">Client Endpoints Secured</p>
+          </div>
+          <div>
+            <h3 className="mb-2 md:mb-4">99.9%</h3>
+            <p className="text-stone-400">Uptime Achieve</p>
+          </div>
+          <div>
+            <h3 className="mb-2 md:mb-4">{"50M+"}</h3>
+            <p className="text-stone-400">Events Analysed Daily</p>
+          </div>
+          <div>
+            <h3 className="mb-2 md:mb-4">{"<5min"}</h3>
+            <p className="text-stone-400">Average Response Time</p>
+          </div>
         </div>
 
         <div className="my-10 lg:my-30">
-          <HorizontalCard 
-                    title="Our Story"
-                    description="Global New Tech is on a mission to safeguard America's vital government systems in the face of the recent cyberattack surge. A solid Organization defence starts with robust cybersecurity. Through our unparalleled innovation, Global New Tech offers centralized, expert-led services to shield critical applications, respond to threats, and make cybersecurity more cost-effective for all government agencies. We Implement innovative strategies to protect and enable core business operations by providing centralized services with highly skilled resources for cyber threat defence and response."
-                    image={Image}
-                    reverse={false}
-                />
+          <HorizontalCard
+            title="Our Story"
+            description="Global New Tech is on a mission to safeguard America's vital government systems in the face of the recent cyberattack surge. A solid Organization defence starts with robust cybersecurity. Through our unparalleled innovation, Global New Tech offers centralized, expert-led services to shield critical applications, respond to threats, and make cybersecurity more cost-effective for all government agencies. We Implement innovative strategies to protect and enable core business operations by providing centralized services with highly skilled resources for cyber threat defence and response."
+            image={Image}
+            reverse={false}
+          />
         </div>
 
         <div>
           <SectionTitle
-                title="Our Core Value"
-                description="The principles that guide our approach to cybersecurity and client relationships"
-                width="80%"
-                align="center"
-            />
-            
-            <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-5 md:mt-10 mb-10">
-                {coreValue.map((item, index) => (
-                    <ServiceCard key={index} {...item} />
-                ))}
-            </div>
+            title="Our Core Value"
+            description="The principles that guide our approach to cybersecurity and client relationships"
+            width="80%"
+            align="center"
+          />
+
+          <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-5 md:mt-10 mb-10">
+            {coreValue.map((item, index) => (
+              <ServiceCard key={index} {...item} />
+            ))}
+          </div>
         </div>
 
         <div className="my-10 lg:my-30">
           <SectionTitle
-                title="Meat Our Leadership Team"
-                description="Meet the experts driving our success"
-                width="80%"
-                align="center"
-            />
-            <div className="mt-8 block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                {teams.map((team, index) => (
-                    <VerticalCard
-                    key={index}
-                    title={team.title}
-                    description={team.description}
-                    image={team.img}
-                    showArrow={false}
-                    />
-                ))}
-            </div>
+            title="Meat Our Leadership Team"
+            description="Meet the experts driving our success"
+            width="80%"
+            align="center"
+          />
+          <div className="mt-8 block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {teams.map((team, index) => (
+              <VerticalCard
+                key={index}
+                title={team.title}
+                description={team.description}
+                image={team.img}
+                showArrow={false}
+              />
+            ))}
+          </div>
         </div>
       </Container>
 
-        <div className="my-10 lg:my-20">
-          <Container>
-            <SectionTitle
-                  title="Our Trusted Partner Ecosystem"
-                  description="We integrate and resell solutions from industry-leading cybersecurity vendors to provide you with a best-in-class, unified security posture."
-                  width="80%"
-                  align="center"
-            />
-          </Container>
-          <Slider partners={partners} />
-        </div>
+      <div className="my-10 lg:my-20">
+        <Container>
+          <SectionTitle
+            title="Our Trusted Partner Ecosystem"
+            description="We integrate and resell solutions from industry-leading cybersecurity vendors to provide you with a best-in-class, unified security posture."
+            width="80%"
+            align="center"
+          />
+        </Container>
+        <Slider partners={partners} />
+      </div>
     </>
   );
 };
