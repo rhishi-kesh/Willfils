@@ -12,8 +12,8 @@ const SecurityService = ({ securityServiceData }) => {
     title: item.title,
     description: item.short_description,
     image: getImageUrl(item.icon),
-    htmlBenefits: item.description,        // null for first 3, HTML string for rest
-    showBenefits: !!item.description,      // false if null
+    htmlBenefits: item.description,        
+    showBenefits: !!item.description,      
     showButton: false,
   })) || [];
 
