@@ -8,59 +8,48 @@ import Icon4 from "../../../assets/Lock.png";
 import SectionTitle from "../../../Components/Common/SectionTitle";
 import SmallCard from "../../../Components/Common/SmallCard";
 
+const imageBaseUrl = import.meta.env.VITE_IMAGE_BASE_URL;
+
+const fallbackColors = ["#A10B0C", "#0F2847", "#FFD00A", "#6DC4CC", "#2D6A4F"];
+
 const fallbackData = [
-  {
-    title: "Managed SOC Service",
-    description: "Aggregate logs and telemetry from all sources.",
-    icon: Icon1,
-    color: "#A10B0C",
-  },
-  {
-    title: "Threat Detection",
-    description: "Detect threats in real-time.",
-    icon: Icon2,
-    color: "#0F2847",
-  },
-  {
-    title: "Incident Response",
-    description: "Respond to security incidents quickly.",
-    icon: Icon3,
-    color: "#FFD00A",
-  },
-  {
-    title: "Security Protection",
-    description: "Protect systems from vulnerabilities.",
-    icon: Icon4,
-    color: "#6DC4CC",
-  },
+  { title: "Managed SOC Service", description: "Aggregate logs and telemetry from all sources.", icon: Icon1, color: "#A10B0C" },
+  { title: "Threat Detection", description: "Detect threats in real-time.", icon: Icon2, color: "#0F2847" },
+  { title: "Incident Response", description: "Respond to security incidents quickly.", icon: Icon3, color: "#FFD00A" },
+  { title: "Security Protection", description: "Protect systems from vulnerabilities.", icon: Icon4, color: "#6DC4CC" },
 ];
 
 const Service = ({ serviceData }) => {
-  const apiItems = serviceData?.items?.flat()?.filter(Boolean);
+  const apiItems = serviceData?.items?.filter(Boolean);
 
-  const finalData = apiItems?.length ? apiItems : fallbackData;
+  // Map API field names → SmallCard prop names
+  const mappedItems = apiItems?.length
+    ? apiItems.map((item, index) => ({
+      title: item.service_title,
+      description: item.service_subtitle,
+      icon: item.service_icon ? `${imageBaseUrl}${item.service_icon}` : Icon1,
+      color: fallbackColors[index % fallbackColors.length],
+    }))
+    : fallbackData;
 
   return (
     <section className="py-5 md:py-14">
       <Container>
         <SectionTitle
           title={serviceData?.title || "Our Services"}
-          description={
-            serviceData?.subtitle ||
-            "Comprehensive technology solutions designed to drive your business forward"
-          }
+          description={serviceData?.subtitle || "Comprehensive technology solutions designed to drive your business forward"}
           width="50%"
           align="center"
         />
 
         <div className="flex flex-col lg:flex-row justify-between items-center mt-0 lg:mt-12">
-          {finalData.map((item, index) => (
+          {mappedItems.map((item, index) => (
             <SmallCard
               key={index}
               title={item.title}
               description={item.description}
-              icon={item.icon || Icon1}
-              color={item.color || "#000"}
+              icon={item.icon}
+              color={item.color}
               index={index}
             />
           ))}

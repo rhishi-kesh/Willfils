@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 const Slider = ({ partners = [], blur = false }) => {
   return (
-    <div className={`mt-8 relative overflow-hidden ${blur ? "bg-transparent" : "bg-[#E7EAED]"}`}>
+    <div className={`my-8 relative overflow-hidden py-5 ${blur ? "bg-[#E7EAED]" : "bg-[#E7EAED]"}`}>
       {/* Left Blur */}
       {blur && (
         <div className="pointer-events-none absolute left-0 top-0 h-full w-[50%] z-10 bg-gradient-to-r from-white via-transparent via-50% to-transparent" />

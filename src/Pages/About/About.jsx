@@ -46,9 +46,9 @@ const About = () => {
     showButton: false,
   })) || [];
 
-  const teams = teamData?.items?.map((item) => ({
-    id: item.id,
-    img: getImageUrl(item.image),
+  const teams = teamData?.items?.map((item, index) => ({
+    id: index,
+    img: getImageUrl(item.avatar_path),
     title: item.name,
     description: item.position,
   })) || [];
