@@ -1,19 +1,31 @@
 import React, { useState } from "react";
 import Button from "./Button";
+import Logo from '../../assets/Logo.svg'
 import { useSubmitContact } from "../../Hooks/api/cms_api";
+const initialFormData = {
+    full_name: "",
+    email: "",
+    company_name: "",
+    phone_number: "",
+    security_interest: "",
+    company_size: "",
+    timeline: "",
+    budget_range: "",
+    securityChallenges: "",
+};
 
-const ContactForm = ({ logo }) => {
+const ContactForm = () => {
     const { mutate, isPending } = useSubmitContact();
 
     const [formData, setFormData] = useState({
-        name: "",
+        full_name: "",
         email: "",
-        companyName: "",
-        phone: "",
-        serviceInterest: "",
-        companySize: "",
+        company_name: "",
+        phone_number: "",
+        security_interest: "",
+        company_size: "",
         timeline: "",
-        budgetRange: "",
+        budget_range: "",
         securityChallenges: "",
     });
 
@@ -23,24 +35,30 @@ const ContactForm = ({ logo }) => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        mutate(formData);
+        mutate(formData, {
+            onSuccess: (res) => {
+                if (res?.success) {
+                    setFormData(initialFormData); // ← reset form
+                }
+            },
+        });
     };
 
     return (
         <div className="shadow-lg p-1 md:py-2 md:px-5 rounded-lg border border-stone-100 w-full lg:w-[70%] mx-auto mt-10">
             <div className="flex justify-center items-center mb-5 md:mb-8">
-                {logo && <img src={logo} alt="logo" className="w-30" />}
+                {Logo && <img src={Logo} alt="logo" className="w-30" />}
             </div>
             <form
                 onSubmit={handleSubmit}
                 className="block md:grid grid-cols-2 justify-between items-center gap-5 p-1"
             >
                 <div className="flex flex-col w-full mt-2">
-                    <label htmlFor="name" className="font-normal mb-1">
+                    <label htmlFor="full_name" className="font-normal mb-1">
                         Full Name <span className="text-red-500">*</span>
                     </label>
-                    <input type="text" placeholder="John Doe" id="name" name="name"
-                        value={formData.name} onChange={handleChange} required
+                    <input type="text" placeholder="John Doe" id="full_name" name="full_name"
+                        value={formData.full_name} onChange={handleChange} required
                         className="border border-stone-200 rounded-lg px-4 py-2 w-full placeholder:text-stone-300 placeholder:font-light" />
                 </div>
 
@@ -54,25 +72,25 @@ const ContactForm = ({ logo }) => {
                 </div>
 
                 <div className="flex flex-col w-full mt-2">
-                    <label htmlFor="companyName" className="font-normal mb-1">Company Name</label>
-                    <input type="text" placeholder="Acme Corporation" id="companyName" name="companyName"
-                        value={formData.companyName} onChange={handleChange}
+                    <label htmlFor="company_name" className="font-normal mb-1">Company Name</label>
+                    <input type="text" placeholder="Acme Corporation" id="company_name" name="company_name"
+                        value={formData.company_name} onChange={handleChange}
                         className="border border-stone-200 rounded-lg px-4 py-2 w-full placeholder:text-stone-300 placeholder:font-light" />
                 </div>
 
                 <div className="flex flex-col w-full mt-2">
-                    <label htmlFor="phone" className="font-normal mb-1">Phone Number</label>
-                    <input type="text" placeholder="+1 (555) 123-4569" id="phone" name="phone"
-                        value={formData.phone} onChange={handleChange}
+                    <label htmlFor="phone_number" className="font-normal mb-1">Phone Number</label>
+                    <input type="number" placeholder="+1 (555) 123-4569" id="phone_number" name="phone_number"
+                        value={formData.phone_number} onChange={handleChange}
                         className="border border-stone-200 rounded-lg px-4 py-2 w-full placeholder:text-stone-300 placeholder:font-light" />
                 </div>
 
                 <div className="flex flex-col w-full mt-2">
-                    <label htmlFor="serviceInterest" className="font-normal mb-1">
+                    <label htmlFor="security_interest" className="font-normal mb-1">
                         Service Interest <span className="text-red-500">*</span>
                     </label>
-                    <select id="serviceInterest" name="serviceInterest"
-                        value={formData.serviceInterest} onChange={handleChange} required
+                    <select id="security_interest" name="security_interest"
+                        value={formData.security_interest} onChange={handleChange} required
                         className="border border-stone-200 rounded-lg px-4 py-2 w-full">
                         <option value="">Select Service</option>
                         <option value="Managed SOC">Managed SOC</option>
@@ -84,9 +102,9 @@ const ContactForm = ({ logo }) => {
                 </div>
 
                 <div className="flex flex-col w-full mt-2">
-                    <label htmlFor="companySize" className="font-normal mb-1">Company Size</label>
-                    <select id="companySize" name="companySize"
-                        value={formData.companySize} onChange={handleChange}
+                    <label htmlFor="company_size" className="font-normal mb-1">Company Size</label>
+                    <select id="company_size" name="company_size"
+                        value={formData.company_size} onChange={handleChange}
                         className="border border-stone-200 rounded-lg px-4 py-2 w-full">
                         <option value="">Select Company Size</option>
                         <option value="1-10 Employees">1-10 Employees</option>
@@ -111,9 +129,9 @@ const ContactForm = ({ logo }) => {
                 </div>
 
                 <div className="flex flex-col w-full mt-2">
-                    <label htmlFor="budgetRange" className="font-normal mb-1">Budget Range</label>
-                    <select id="budgetRange" name="budgetRange"
-                        value={formData.budgetRange} onChange={handleChange}
+                    <label htmlFor="budget_range" className="font-normal mb-1">Budget Range</label>
+                    <select id="budget_range" name="budget_range"
+                        value={formData.budget_range} onChange={handleChange}
                         className="border border-stone-200 rounded-lg px-4 py-2 w-full">
                         <option value="">Select Budget Range</option>
                         <option value="Under $10k">Under $10k</option>
