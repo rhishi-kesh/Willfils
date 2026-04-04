@@ -11,7 +11,7 @@ const slugToRoute = {
   "security-services": "/service/security",
   "devops-consulting": "/service/devops-consulting",
   "ai-powered-security-solutions": "/service/ai-powered",
-  "partner-solution-integration": "/partner", 
+  "partner-solution-integration": "/partner",
 };
 
 const CoreService = ({ coreServiceData }) => {

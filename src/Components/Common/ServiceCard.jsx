@@ -31,8 +31,7 @@ const ServiceCard = ({
 
       <div>
         <h6 className="mt-5 mb-3">{title}</h6>
-        <p className="mt-2 font-light">{description}</p>
-
+        <p className="my-2 font-light">{description}</p>
         {/* Array-based benefits */}
         {showBenefits && htmlBenefits && (
           <div className="py-1 text-start text-sm text-gray font-light">
@@ -47,7 +46,7 @@ const ServiceCard = ({
           </div>
         )}
 
-      
+
 
         {showButton && (
           <Link to={link} className="flex justify-center mt-3 text-lg text-primary">
