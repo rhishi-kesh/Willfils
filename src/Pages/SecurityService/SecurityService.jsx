@@ -16,7 +16,7 @@ const SecurityService = () => {
 
   if (isPending) return <div className="flex items-center justify-center h-screen bg-black"><HashLoader color="white" /></div>;
 
-  const securityServices = service?.sub_services?.map((item) => ({
+  const securityServices = service?.sub_services?.map((item) => ({    
     id: item.id,
     title: item.sub_service_title,
     description: item.sub_service_sub_title,
@@ -26,6 +26,8 @@ const SecurityService = () => {
     benefitText: false,
     showButton: false,
   })) || [];
+  console.log(service);
+  
 
   const securityBenefits = service?.how_to_work_services?.map((item) => ({
     id: item.id,

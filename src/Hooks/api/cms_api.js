@@ -55,13 +55,12 @@ export const useGetContactPage = () => {
   });
 };
 
-// Submit Contact Form (Mutation)
 export const useSubmitContact = () => {
   return useApi({
     method: "post",
     key: ["contact", "submit"],
-    endpoint: "/contact/submit",
-    onSuccess: res => {
+    endpoint: "/security-assessment",
+    onSuccess: (res) => {
       if (res?.success) {
         toast.success(res?.message || "Message sent successfully!");
       }
@@ -89,7 +88,6 @@ export const useGetCmsPage = slug => {
   });
 };
 
-// Usage: const { data } = useGetCmsPage("services");
 // Fetch Paginated Blogs
 export const useGetBlogs = (page = 1, per_page = 2) => {
   return useApi({

@@ -1,10 +1,10 @@
 import React from "react";
 import Container from "../../../Shared/Container";
-import SectionTitle from "../../../Components/Common/SectionTitle";
 import ServiceCard from "../../../Components/Common/ServiceCard";
+import SectionTitle from "../../../Components/Common/SectionTitle";
 
 const BASE_URL = import.meta.env.VITE_IMAGE_BASE_URL;
-const getImageUrl = (image) => `${BASE_URL}${image}`;
+const getImageUrl = (image) => image ? `${BASE_URL}${image}` : null;
 
 const SecurityService = ({ securityServiceData }) => {
   const services = securityServiceData?.items?.map((item) => ({
@@ -12,8 +12,8 @@ const SecurityService = ({ securityServiceData }) => {
     title: item.title,
     description: item.short_description,
     image: getImageUrl(item.icon),
-    htmlBenefits: item.description,        
-    showBenefits: !!item.description,      
+    htmlBenefits: item.description,
+    showBenefits: !!item.description,
     showButton: false,
   })) || [];
 

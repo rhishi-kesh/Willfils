@@ -28,9 +28,9 @@ const Contact = () => {
 
   const contents = servicesData?.items?.map((item) => ({
     id: item.id,
-    title: item.service_title,        // ← was item.title
-    description: item.service_subtitle, // ← was item.description
-    image: getImageUrl(item.service_icon), // ← was item.icon
+    title: item.service_title,       
+    description: item.service_subtitle, 
+    image: getImageUrl(item.service_icon), 
     showBenefits: false,
     showButton: false,
   })) || [];
