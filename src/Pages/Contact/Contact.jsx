@@ -27,9 +27,10 @@ const Contact = () => {
   }
 
   const contents = servicesData?.items?.map((item) => ({
-    title: item.title,
-    description: item.description,
-    image: getImageUrl(item.icon),
+    id: item.id,
+    title: item.service_title,        // ← was item.title
+    description: item.service_subtitle, // ← was item.description
+    image: getImageUrl(item.service_icon), // ← was item.icon
     showBenefits: false,
     showButton: false,
   })) || [];
@@ -53,8 +54,8 @@ const Contact = () => {
             <ContactForm />
           </div>
           <div className="block md:grid grid-cols-1 md:grid-cols-3 gap-5 mt-15 mb-10">
-            {contents.map((item, index) => (
-              <ServiceCard key={index} {...item} />
+            {contents.map((item) => (
+              <ServiceCard key={item.id} {...item} />
             ))}
           </div>
         </div>
