@@ -11,12 +11,12 @@ const About = ({ aboutData }) => {
     return (
         <section className="pt-12 md:pt-30">
             <Container>
-                <SectionTitle
+                {/* <SectionTitle
                     title={aboutData?.title}
                     description={aboutData?.subtitle}
                     width="50%"
                     align="center"
-                />
+                /> */}
 
                 <div className="mt-5 md:mt-12">
                     <HorizontalCard

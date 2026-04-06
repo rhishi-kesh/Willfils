@@ -8,19 +8,20 @@ import { useGetBlogPage, useGetBlogs } from "../../Hooks/api/cms_api";
 const BASE_URL = import.meta.env.VITE_IMAGE_BASE_URL;
 const getImageUrl = (image) => `${BASE_URL}${image}`;
 
+const PER_PAGE = 2;
+
 const Blog = () => {
   const [currentPage, setCurrentPage] = useState(1);
 
   const { data: pageContent, isPending: isPagePending } = useGetBlogPage();
-  const { data: blogsData, isPending: isBlogsPending } = useGetBlogs({
-    page: currentPage,
-    per_page: 2
-  });
+
+  // ✅ Pass as separate args — matches: useGetBlogs(page, per_page)
+  const { data: blogsData, isPending: isBlogsPending } = useGetBlogs(currentPage, PER_PAGE);
 
   const heroData = pageContent?.data?.hero_section;
-  const blogSectionData = pageContent?.data?.blog_section;
+  const blogSectionTitle = pageContent?.data?.blog_section?.title;
 
-  // Paginated data shape: data.data.data[]
+  // useApi returns res.data, so shape is: blogsData.data.data[]
   const paginatedData = blogsData?.data;
   const blogs = paginatedData?.data || [];
   const lastPage = paginatedData?.last_page || 1;
@@ -43,17 +44,21 @@ const Blog = () => {
         description={heroData?.description}
         backgroundImage={heroData?.background_image}
       />
+
       <Container>
         <div className="text-center mt-5 lg:mt-15">
-          <h4 className="font-bold">{blogSectionData?.title}</h4>
+          <h4 className="font-bold">{blogSectionTitle}</h4>
         </div>
 
         {isBlogsPending ? (
           <div className="flex justify-center items-center py-20">
             <HashLoader color="black" size={30} />
           </div>
+        ) : blogs.length === 0 ? (
+          <p className="text-center text-gray-500 py-20">No blogs found.</p>
         ) : (
           <>
+            {/* Blog List */}
             <div className="my-5 md:mt-10 md:my-20 flex flex-col gap-5 lg:gap-25">
               {blogs.map((item, index) => (
                 <HorizontalCard
@@ -61,7 +66,7 @@ const Blog = () => {
                   id={item.id}
                   title={item.title}
                   image={getImageUrl(item.image)}
-                  description={item.short_description}
+                  description={item.long_description}
                   reverse={index % 2 !== 0}
                 />
               ))}
@@ -76,7 +81,6 @@ const Blog = () => {
 
               {/* Page buttons */}
               <div className="flex items-center gap-2">
-                {/* Prev */}
                 <button
                   onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
                   disabled={currentPage === 1}
@@ -87,7 +91,6 @@ const Blog = () => {
                   ← Prev
                 </button>
 
-                {/* Page numbers */}
                 {Array.from({ length: lastPage }, (_, i) => i + 1).map((page) => (
                   <button
                     key={page}
@@ -102,7 +105,6 @@ const Blog = () => {
                   </button>
                 ))}
 
-                {/* Next */}
                 <button
                   onClick={() => setCurrentPage((p) => Math.min(p + 1, lastPage))}
                   disabled={currentPage === lastPage}
