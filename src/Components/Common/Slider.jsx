@@ -23,7 +23,7 @@ const Slider = ({ partners = [], blur = false }) => {
       >
         {partners.map((partner, index) => (
           <SwiperSlide key={index} className="!w-auto">
-            <a                              // ✅ was missing the full opening <a tag
+            <a                            
               href={partner.url}
               target="_blank"
               rel="noopener noreferrer"

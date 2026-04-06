@@ -34,6 +34,7 @@ const Home = () => {
       <Hero heroData={heroData} />
       <About aboutData={aboutData} />
       <Service serviceData={serviceData} />
+      
       <Partner partnerData={partnerData} />
       <Blog blogData={blogData} />
       <Testimonial testimonialData={testimonialData} />
