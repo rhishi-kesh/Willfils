@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Arrow, Check, Share } from "../../Shared/SVG/SvgContainer";
 
 const ServiceCard = ({
   title = "Managed SOC Service",
@@ -15,11 +14,14 @@ const ServiceCard = ({
   visitSiteButtonText = "Visit Website",
   visitSiteLink = "#"
 }) => {
+  // Get the base URL for images from the environment variable
+  const imageUrl = image ? `${import.meta.env.VITE_IMAGE_BASE_URL}${image}` : null;
+
   return (
     <div className="rounded-xl shadow-lg p-5 text-center border border-gray-100 mt-5 md:mt-0">
-      {image && (
+      {imageUrl && (
         <div className="flex justify-center">
-          <img src={image} alt={title} className={is_visitSite ? "h-15 w-auto" : "h-12 w-auto"} />
+          <img src={imageUrl} alt={title} className={is_visitSite ? "h-15 w-auto" : "h-12 w-auto"} />
         </div>
       )}
 
@@ -45,8 +47,6 @@ const ServiceCard = ({
               ))}
           </div>
         )}
-
-
 
         {showButton && (
           <Link to={link} className="flex justify-center mt-3 text-lg text-primary">
