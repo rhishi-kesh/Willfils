@@ -68,6 +68,7 @@ const Partner = () => {
 
         <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {partners.map((item) => (
+            console.log(item, "partner card data"),
             <ServiceCard key={item.id} {...item} />
           ))}
         </div>
