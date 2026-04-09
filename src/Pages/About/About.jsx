@@ -54,7 +54,7 @@ const About = () => {
               key={index}
               title={item.title}
               description={item.description}
-              image={`${import.meta.env.VITE_IMAGE_BASE_URL}/${item.icon}`}
+              image={item.icon}
               showBenefits={false} 
               showButton={false} 
             />

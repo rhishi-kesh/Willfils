@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Arrow, Check, Share } from "../../Shared/SVG/SvgContainer";
 
 const ServiceCard = ({
   title = "Managed SOC Service",
@@ -14,8 +15,12 @@ const ServiceCard = ({
   visitSiteButtonText = "Visit Website",
   visitSiteLink = "#"
 }) => {
-  // Get the base URL for images from the environment variable
-  const imageUrl = image ? `${import.meta.env.VITE_IMAGE_BASE_URL}${image}` : null;
+  // Dynamically check if the image already has the base URL
+  const imageUrl = image
+    ? image.includes(import.meta.env.VITE_IMAGE_BASE_URL)
+      ? image // Use the image as it is if it already includes the base URL
+      : `${import.meta.env.VITE_IMAGE_BASE_URL}${image}` // Prepend the base URL if it's a relative path
+    : null;
 
   return (
     <div className="rounded-xl shadow-lg p-5 text-center border border-gray-100 mt-5 md:mt-0">
