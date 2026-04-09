@@ -15,11 +15,18 @@ const ServiceCard = ({
   visitSiteButtonText = "Visit Website",
   visitSiteLink = "#"
 }) => {
+  // Dynamically check if the image already has the base URL
+  const imageUrl = image
+    ? image.includes(import.meta.env.VITE_IMAGE_BASE_URL)
+      ? image // Use the image as it is if it already includes the base URL
+      : `${import.meta.env.VITE_IMAGE_BASE_URL}${image}` // Prepend the base URL if it's a relative path
+    : null;
+
   return (
     <div className="rounded-xl shadow-lg p-5 text-center border border-gray-100 mt-5 md:mt-0">
-      {image && (
+      {imageUrl && (
         <div className="flex justify-center">
-          <img src={image} alt={title} className={is_visitSite ? "h-15 w-auto" : "h-12 w-auto"} />
+          <img src={imageUrl} alt={title} className={is_visitSite ? "h-15 w-auto" : "h-12 w-auto"} />
         </div>
       )}
 
@@ -45,8 +52,6 @@ const ServiceCard = ({
               ))}
           </div>
         )}
-
-
 
         {showButton && (
           <Link to={link} className="flex justify-center mt-3 text-lg text-primary">
