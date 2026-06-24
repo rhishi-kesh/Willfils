@@ -9,7 +9,7 @@ const About = ({ aboutData }) => {
 
 
     return (
-        <section className="pt-12 md:pt-30">
+        <section className="pt-12 xl:pt-30">
             <Container>
                 {/* <SectionTitle
                     title={aboutData?.title}
