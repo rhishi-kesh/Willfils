@@ -10,6 +10,8 @@ import VerticalCard from "../../Components/Common/VerticalCard";
 
 import Slider from "../../Components/Common/Slider";
 import { useGetAboutPage } from "../../Hooks/api/cms_api";
+import { HashLoader } from "react-spinners";
+import TeamCard from "../../Components/Common/TeamCard";
 
 
 
@@ -18,10 +20,13 @@ import { useGetAboutPage } from "../../Hooks/api/cms_api";
 const About = () => {
   const { data, error, isLoading } = useGetAboutPage();
 
-  console.log(data?.data, "about page data");
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return (
+      <div className="flex items-center justify-center h-screen bg-black">
+        <HashLoader color="white" />
+      </div>
+    );
   }
 
   if (error) {
@@ -29,10 +34,9 @@ const About = () => {
   }
   const partners = data?.data?.trusted_partners_section?.items.map((partner) => {
     const logoUrl = `${import.meta.env.VITE_IMAGE_BASE_URL}${partner.logo}`;
-    console.log('Logo URL:', logoUrl); // Log the image URL
     return {
       name: partner.name,
-      logo: logoUrl, // Prepend the base URL to the logo path
+      logo: logoUrl,
       url: partner.website_url
     };
   });
@@ -107,7 +111,7 @@ const About = () => {
           </div>
         </div>
 
-        <div className="my-10 lg:my-30">
+        <div className="my-10 lg:my-30 bg-gray-50 p-10">
           <SectionTitle
             title={data?.data?.team_section?.title || "Meet Our Leadership Team"}
             description={
@@ -117,14 +121,14 @@ const About = () => {
             width="80%"
             align="center"
           />
-          <div className="mt-8 block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-8 block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {data?.data?.team_section?.items.map((team, index) => (
-              <VerticalCard
+              <TeamCard
                 key={index}
                 title={team.name}
                 description={team.position}
-                image={`${import.meta.env.VITE_IMAGE_BASE_URL}${team.avatar_path}`} // Ensure correct path with base URL
-                showArrow={false} // Set to false as you don't need the "Learn More" link
+                image={`${import.meta.env.VITE_IMAGE_BASE_URL}${team.avatar_path}`}
+                showArrow={false}
               />
             ))}
           </div>
@@ -143,7 +147,9 @@ const About = () => {
             align="center"
           />
         </Container>
-        <Slider partners={partners} />
+        <div className="w-3/5 mx-auto">
+          <Slider partners={partners} blur={true} />
+        </div>
       </div>
     </>
   );

@@ -34,10 +34,10 @@ const Navbar = () => {
 
 	const navItems = [
 		{ name: "Home", path: "/" },
-		{ name: "Service", path: "/service" },
+		{ name: "Services", path: "/service" },
 		{ name: "About Us", path: "/about" },
 		{ name: "Blog", path: "/blogs" },
-		{ name: "Partner", path: "/partner" },
+		{ name: "Partners", path: "/partner" },
 		{ name: "Contact Us", path: "/contact" },
 	];
 
