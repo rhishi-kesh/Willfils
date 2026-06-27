@@ -10,12 +10,12 @@ const VerticalCard = ({
   to = "/"
 }) => {
   return (
-    <div className="rounded-xl shadow-lg">
+    <div className="rounded-xl shadow-lg max-h-100">
       <div>
         <img
           src={image}
           alt={title}
-          className="w-full h-full rounded-xl object-cover"
+          className="w-full max-h-50 rounded-xl object-cover object-center"
         />
       </div>
 
