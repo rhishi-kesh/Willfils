@@ -7,7 +7,6 @@ import HorizontalCard from "../../Components/Common/HorizontalCard";
 import Image from "../../assets/our_story.png";
 import SectionTitle from "../../Components/Common/SectionTitle";
 import VerticalCard from "../../Components/Common/VerticalCard";
-
 import Slider from "../../Components/Common/Slider";
 import { useGetAboutPage } from "../../Hooks/api/cms_api";
 import { HashLoader } from "react-spinners";

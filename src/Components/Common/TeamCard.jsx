@@ -15,7 +15,7 @@ const TeamCard = ({
           <img
             src={image}
             alt={title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-center"
           />
         </div>
       </div>

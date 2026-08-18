@@ -43,7 +43,7 @@ const HorizontalCard = ({
         <img
           src={image}
           alt={title}
-          className="w-full h-full rounded-xl md:rounded-2xl object-cover"
+          className="w-full h-full rounded-xl md:rounded-2xl object-contain object-center"
         />
       </div>
 
