@@ -7,9 +7,10 @@ import HorizontalCard from "../../Components/Common/HorizontalCard";
 import Image from "../../assets/our_story.png";
 import SectionTitle from "../../Components/Common/SectionTitle";
 import VerticalCard from "../../Components/Common/VerticalCard";
-
 import Slider from "../../Components/Common/Slider";
 import { useGetAboutPage } from "../../Hooks/api/cms_api";
+import { HashLoader } from "react-spinners";
+import TeamCard from "../../Components/Common/TeamCard";
 
 
 
@@ -18,10 +19,13 @@ import { useGetAboutPage } from "../../Hooks/api/cms_api";
 const About = () => {
   const { data, error, isLoading } = useGetAboutPage();
 
-  console.log(data?.data, "about page data");
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return (
+      <div className="flex items-center justify-center h-screen bg-black">
+        <HashLoader color="white" />
+      </div>
+    );
   }
 
   if (error) {
@@ -29,10 +33,9 @@ const About = () => {
   }
   const partners = data?.data?.trusted_partners_section?.items.map((partner) => {
     const logoUrl = `${import.meta.env.VITE_IMAGE_BASE_URL}${partner.logo}`;
-    console.log('Logo URL:', logoUrl); // Log the image URL
     return {
       name: partner.name,
-      logo: logoUrl, // Prepend the base URL to the logo path
+      logo: logoUrl,
       url: partner.website_url
     };
   });
@@ -55,8 +58,8 @@ const About = () => {
               title={item.title}
               description={item.description}
               image={item.icon}
-              showBenefits={false} 
-              showButton={false} 
+              showBenefits={false}
+              showButton={false}
             />
           ))}
         </div>
@@ -82,69 +85,71 @@ const About = () => {
           />
         </div>
 
-    <div>
-      <SectionTitle
-        title={data?.data?.our_core_values_section?.title || "Our Core Value"}
-        description={
-          data?.data?.our_core_values_section?.subtitle ||
-          "The principles that guide our approach to cybersecurity and client relationships"
-        }
-        width="80%"
-        align="center"
-      />
-
-      <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-5 md:mt-10 mb-10">
-        {data?.data?.our_core_values_section?.items.map((item, index) => (
-          <ServiceCard
-            key={index}
-            title={item.title}
-            description={item.description}
-            image={item.icon}
-            showBenefits={false} // As there's no benefit data, we set it to false
-            showButton={false}   // Adjust according to requirements
+        <div>
+          <SectionTitle
+            title={data?.data?.our_core_values_section?.title || "Our Core Value"}
+            description={
+              data?.data?.our_core_values_section?.subtitle ||
+              "The principles that guide our approach to cybersecurity and client relationships"
+            }
+            width="80%"
+            align="center"
           />
-        ))}
-      </div>
-    </div>
 
-    <div className="my-10 lg:my-30">
-      <SectionTitle
-        title={data?.data?.team_section?.title || "Meet Our Leadership Team"}
-        description={
-          data?.data?.team_section?.subtitle ||
-          "Meet the experts driving our success"
-        }
-        width="80%"
-        align="center"
-      />
-      <div className="mt-8 block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {data?.data?.team_section?.items.map((team, index) => (
-          <VerticalCard
-            key={index}
-            title={team.name}
-            description={team.position}
-            image={`${import.meta.env.VITE_IMAGE_BASE_URL}${team.avatar_path}`} // Ensure correct path with base URL
-            showArrow={false} // Set to false as you don't need the "Learn More" link
+          <div className="block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-5 md:mt-10 mb-10">
+            {data?.data?.our_core_values_section?.items.map((item, index) => (
+              <ServiceCard
+                key={index}
+                title={item.title}
+                description={item.description}
+                image={item.icon}
+                showBenefits={false} // As there's no benefit data, we set it to false
+                showButton={false}   // Adjust according to requirements
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="my-10 lg:my-30 bg-gray-50 p-10">
+          <SectionTitle
+            title={data?.data?.team_section?.title || "Meet Our Leadership Team"}
+            description={
+              data?.data?.team_section?.subtitle ||
+              "Meet the experts driving our success"
+            }
+            width="80%"
+            align="center"
           />
-        ))}
-      </div>
-    </div>
+          <div className="mt-8 block md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            {data?.data?.team_section?.items.map((team, index) => (
+              <TeamCard
+                key={index}
+                title={team.name}
+                description={team.position}
+                image={`${import.meta.env.VITE_IMAGE_BASE_URL}${team.avatar_path}`}
+                showArrow={false}
+              />
+            ))}
+          </div>
+        </div>
       </Container>
 
-    <div className="my-10 lg:my-20">
-      <Container>
-        <SectionTitle
-          title={data?.data?.trusted_partners_section?.title || "Our Trusted Partner Ecosystem"}
-          description={
-            data?.data?.trusted_partners_section?.subtitle ||
-            "We integrate and resell solutions from industry-leading cybersecurity vendors to provide you with a best-in-class, unified security posture."
-          }
-          width="80%"
-          align="center"
-        />
-      </Container>
-      <Slider partners={partners} /> 
-    </div>
+      <div className="my-10 lg:my-20">
+        <Container>
+          <SectionTitle
+            title={data?.data?.trusted_partners_section?.title || "Our Trusted Partner Ecosystem"}
+            description={
+              data?.data?.trusted_partners_section?.subtitle ||
+              "We integrate and resell solutions from industry-leading cybersecurity vendors to provide you with a best-in-class, unified security posture."
+            }
+            width="80%"
+            align="center"
+          />
+        </Container>
+        <div className="w-3/5 mx-auto">
+          <Slider partners={partners} blur={true} />
+        </div>
+      </div>
     </>
   );
 };

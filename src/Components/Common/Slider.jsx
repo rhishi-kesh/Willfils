@@ -17,13 +17,19 @@ const Slider = ({ partners = [], blur = false }) => {
         slidesPerView="auto"
         spaceBetween={20}
         loop={true}
+        loopFillGroupWithBlank={true}  // Add this
+
         speed={2000}
-        autoplay={{ delay: 0, disableOnInteraction: false }}
+        autoplay={{
+          delay: 1000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true
+        }}
         modules={[Autoplay]}
       >
         {partners.map((partner, index) => (
-          <SwiperSlide key={index} className="!w-auto">
-            <a                            
+          <SwiperSlide key={index} className="w-auto!">
+            <a
               href={partner.url}
               target="_blank"
               rel="noopener noreferrer"

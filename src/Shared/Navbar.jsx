@@ -34,15 +34,15 @@ const Navbar = () => {
 
 	const navItems = [
 		{ name: "Home", path: "/" },
-		{ name: "Service", path: "/service" },
+		{ name: "Services", path: "/service" },
 		{ name: "About Us", path: "/about" },
 		{ name: "Blog", path: "/blogs" },
-		{ name: "Partner", path: "/partner" },
+		{ name: "Partners", path: "/partner" },
 		{ name: "Contact Us", path: "/contact" },
 	];
 
 	return (
-		<nav className="relative lg:fixed top-0 lg:top-12 left-0 w-full z-50 ">
+		<nav className="relative   left-0 w-full z-50 ">
 			<Container>
 				<div
 					className={`flex items-center justify-between px-5 py-4 rounded-xl transition-all duration-300
@@ -60,7 +60,7 @@ const Navbar = () => {
 						className={`absolute lg:static top-0 z-60 transition-all duration-300 w-full ${isOpen ? "-left-5" : "-left-160"
 							}`}
 					>
-						<div className="flex flex-col lg:flex-row justify-start lg:justify-end gap-8 lg:gap-50 items-start lg:items-center w-70 lg:w-full h-screen lg:h-auto bg-white lg:bg-transparent ps-8 relative">
+						<div className="flex flex-col lg:flex-row justify-start lg:justify-end gap-8 xl:gap-50 items-start lg:items-center w-70 lg:w-full h-screen lg:h-auto bg-white lg:bg-transparent ps-8 relative">
 							<button className="block lg:hidden absolute right-8 top-8 cursor-pointer p-1 border rounded-full" onClick={() => setIsOpen(false)}>
 								<Close />
 							</button>

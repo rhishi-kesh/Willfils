@@ -23,7 +23,9 @@ const Partner = ({ partnerData }) => {
           align="center"
         />
       </Container>
-      <Slider partners={partners} blur={true} />
+      <div className="w-3/5 mx-auto">
+        <Slider partners={partners} blur={true} />
+      </div>
     </section>
   );
 };

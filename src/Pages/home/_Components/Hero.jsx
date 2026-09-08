@@ -2,15 +2,21 @@ import React from "react";
 import Container from "../../../Shared/Container";
 import Button from "../../../Components/Common/Button";
 import { Check } from "../../../Shared/SVG/SvgContainer";
+import Glove from "../../../assets/glove.svg";
 
 const Hero = ({ heroData }) => {
     const imageBaseUrl = import.meta.env.VITE_IMAGE_BASE_URL;
     return (
-        <header className="hero-bg h-screen md:h-130 lg:h-screen text-center relative bg-cover bg-bottom text-white"
+        <header className="hero-bg  text-center relative bg-cover bg-bottom text-white"
             style={{ backgroundImage: `url(${imageBaseUrl}${heroData?.background_image})` }}>
             <Container>
-                <div className="py-15 lg:py-60">
-                    <h2 className="text-3xl lg:text-8xl font-medium">{heroData?.title}</h2>
+                {/* Centered Glove Element */}
+                <div className="absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 pointer-events-none">
+                    <img src={Glove} alt="globe" className="w-40 md:w-60 lg:w-auto" />
+                </div>
+
+                <div className="py-15 xl:py-60 relative z-20">
+                    <h2 className="text-3xl lg:text-6xl xl:text-8xl font-medium">{heroData?.title}</h2>
                     <p className="text-lg py-4 lg:py-8 text-white!">{heroData?.description}</p>
                     <div className="flex flex-col lg:flex-row justify-center items-center gap-3 lg:gap-5">
                         <Button text="Get Protected Now" to="/contact" />
@@ -31,10 +37,11 @@ const Hero = ({ heroData }) => {
                         </p>
                     </div>
                 </div>
-                <div className="shadow-lg w-full lg:w-[70%] bg-white text-black mx-auto flex flex-col md:flex-row justify-between items-center gap-5 md:gap-3 px-10 py-4 rounded-lg -mt-10 md:-mt-5 lg:-mt-15 xl:-mt-35 2xl:-mt-15">
+
+                <div className="shadow-lg w-full lg:w-[70%] bg-white text-black mx-auto flex flex-wrap justify-center items-center gap-5 md:gap-3 px-10 py-4 rounded-lg z-50 relative  ">
                     {heroData?.items?.map((item, index) => (
                         <div key={index}>
-                            <h3 className="mb-2 md:mb-4">{item.title}</h3>
+                            <h3 className="mb-2 md:mb-4 text-nowrap">{item.title}</h3>
                             <p className="text-stone-400">{item.subtitle}</p>
                         </div>
                     ))}
