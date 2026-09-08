@@ -1,59 +1,123 @@
-import React from "react";
-import Hero from "../../Components/Common/Hero";
+import React, { useState } from "react";
+import { HashLoader } from "react-spinners";
 import Container from "../../Shared/Container";
+import Hero from "../../Components/Common/Hero";
 import HorizontalCard from "../../Components/Common/HorizontalCard";
-import Image from "../../assets/our_story.png";
-import Image1 from "../../assets/blog1.jpg";
-import Image2 from "../../assets/blog2.jpg";
-import Image3 from "../../assets/blog3.jpg";
+import { useGetBlogPage, useGetBlogs } from "../../Hooks/api/cms_api";
 
-const blogs = [
-  {
-    title: "DevSecOps Best Practices for 2026",
-    image: Image1,
-    reverse: true,
-    description: [
-      "In today's fast-paced digital environment, security can no longer be treated as an afterthought. DevSecOps integrates security practices directly into the DevOps pipeline, ensuring that applications are built, tested, and deployed with security at every stage of the development lifecycle.",
-      "This guide explores the essential DevSecOps practices that help teams identify vulnerabilities early, automate security testing, and maintain continuous monitoring throughout the deployment process. By embedding security into development workflows, organizations can reduce risks, improve compliance, and deliver reliable software faster.",
-      "You’ll learn how modern development teams implement secure coding standards, use automated security tools, manage secrets safely, and integrate vulnerability scanning into CI/CD pipelines. Whether you're a developer, security professional, or product manager, adopting DevSecOps practices will help you create resilient and trustworthy applications from the ground up."
-    ]
-  },
-  {
-    title: "Top 10 Cybersecurity Threats in 2026",
-    image: Image2,
-    reverse: false,
-    description: [
-      "Cybersecurity threats are evolving rapidly as technology continues to advance. In 2026, businesses face increasingly sophisticated attacks ranging from ransomware and phishing campaigns to AI-driven cyber threats and large-scale data breaches. As organizations become more digitally connected, attackers are finding new ways to exploit vulnerabilities in networks, applications, and cloud infrastructures.",
-      "Understanding these emerging threats is the first step toward building a strong defense strategy. Businesses must adopt proactive security measures such as continuous monitoring, zero-trust security models, regular vulnerability assessments, and employee cybersecurity training. Implementing strong access controls, data encryption, and advanced threat detection systems can significantly reduce the risk of cyber incidents.",
-      "This article explores the most critical cybersecurity threats expected to impact organizations in 2026 and provides practical strategies to mitigate them. By staying informed and implementing modern security practices, businesses can protect sensitive data, maintain customer trust, and ensure operational continuity in an increasingly complex digital landscape."
-    ]
-  },
-  {
-    title: "Wireless Technology Is Change",
-    image: Image3,
-    reverse: true,
-    description: [
-      "State machines are a powerful tool in the software developer's toolkit, offering a structured and manageable approach to handling system behavior and complex workflows. By clearly defining states, transitions, and events, developers can design applications that are easier to understand, maintain, and debug.",
-      "They are particularly useful in systems where an application must respond differently depending on its current state, such as user authentication flows, payment processing, game logic, or network protocols. Instead of relying on complicated conditional logic, state machines organize the flow of actions in a predictable and controlled manner.",
-      "Using state machines also improves reliability by reducing unexpected behaviors and making edge cases easier to manage. Modern development frameworks and libraries now provide built-in support for implementing state machines, allowing developers to build scalable and maintainable systems more efficiently."
-    ]
-  }
-];
+const BASE_URL = import.meta.env.VITE_IMAGE_BASE_URL;
+const getImageUrl = (image) => `${BASE_URL}${image}`;
 
+const PER_PAGE = 2;
 
 const Blog = () => {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data: pageContent, isPending: isPagePending } = useGetBlogPage();
+
+  // ✅ Pass as separate args — matches: useGetBlogs(page, per_page)
+  const { data: blogsData, isPending: isBlogsPending } = useGetBlogs(currentPage, PER_PAGE);
+
+  const heroData = pageContent?.data?.hero_section;
+  const blogSectionTitle = pageContent?.data?.blog_section?.title;
+
+  // useApi returns res.data, so shape is: blogsData.data.data[]
+  const paginatedData = blogsData?.data;
+  const blogs = paginatedData?.data || [];
+  const lastPage = paginatedData?.last_page || 1;
+  const total = paginatedData?.total || 0;
+  const from = paginatedData?.from || 0;
+  const to = paginatedData?.to || 0;
+
+  if (isPagePending) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-black">
+        <HashLoader color="white" />
+      </div>
+    );
+  }
+
   return (
     <>
-      <Hero title = "Blog & Articles" description = "Stay informed about the latest cybersecurity trends, threats, and solutions from our team of security experts." />
+      <Hero
+        title={heroData?.title}
+        description={heroData?.description}
+        backgroundImage={heroData?.background_image}
+      />
+
       <Container>
         <div className="text-center mt-5 lg:mt-15">
-            <h4 className="font-bold">Our largest News Blog</h4>
+          <h4 className="font-bold">{blogSectionTitle}</h4>
         </div>
-        <div className="my-5 md:mt-10 md:my-20 flex flex-col gap-5 lg:gap-25">
-            {blogs.map((blog, index) => (
-                <HorizontalCard key={index} {...blog} />
-            ))}
-        </div>
+
+        {isBlogsPending ? (
+          <div className="flex justify-center items-center py-20">
+            <HashLoader color="black" size={30} />
+          </div>
+        ) : blogs.length === 0 ? (
+          <p className="text-center text-gray-500 py-20">No blogs found.</p>
+        ) : (
+          <>
+            {/* Blog List */}
+            <div className="my-5 md:mt-10 md:my-20 flex flex-col gap-5 lg:gap-25">
+              {blogs.map((item, index) => (
+                <HorizontalCard
+                  key={item.id}
+                  id={item.id}
+                  title={item.title}
+                  image={getImageUrl(item.image)}
+                  description={item.long_description}
+                  reverse={index % 2 !== 0}
+                />
+              ))}
+            </div>
+
+            {/* Pagination */}
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4 mt-10 mb-16">
+              {/* Showing x–y of z */}
+              <p className="text-sm text-stone-400">
+                Showing {from}–{to} of {total} articles
+              </p>
+
+              {/* Page buttons */}
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
+                  disabled={currentPage === 1}
+                  className="px-4 py-2 rounded-lg border text-sm font-medium
+                    disabled:opacity-40 disabled:cursor-not-allowed
+                    hover:bg-gray-100 transition"
+                >
+                  ← Prev
+                </button>
+
+                {Array.from({ length: lastPage }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    onClick={() => setCurrentPage(page)}
+                    className={`w-9 h-9 rounded-lg text-sm font-medium transition
+                      ${currentPage === page
+                        ? "bg-[#0F2847] text-white"
+                        : "border hover:bg-gray-100"
+                      }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+
+                <button
+                  onClick={() => setCurrentPage((p) => Math.min(p + 1, lastPage))}
+                  disabled={currentPage === lastPage}
+                  className="px-4 py-2 rounded-lg border text-sm font-medium
+                    disabled:opacity-40 disabled:cursor-not-allowed
+                    hover:bg-gray-100 transition"
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </Container>
     </>
   );

@@ -9,11 +9,15 @@ const HorizontalCard = ({
   isButton = false
 }) => {
   return (
-    <div className="shadow-lg p-1 md:p-4 rounded-lg grid lg:grid-cols-2 border border-stone-100 items-center gap-6">
-      
-      <div className={`p-5 ${reverse ? "md:order-2" : "md:order-1"}`}>
-        <h5 className="text-xl font-semibold text-center md:text-start">{title}</h5>
-        <div className="mt-3 md:mt-6 font-light text-[#364153] space-y-3 text-center md:text-start">
+    <div className="shadow-lg p-2 md:p-6 rounded-2xl grid grid-cols-1 md:grid-cols-2 border border-stone-100 items-center gap-6 bg-white overflow-hidden">
+
+      {/* Text Content Block */}
+      <div className={`p-4 md:p-6 flex flex-col justify-center ${reverse ? "md:order-2" : "md:order-1"}`}>
+        <h5 className="text-xl md:text-2xl font-bold text-center md:text-left text-stone-900">
+          {title}
+        </h5>
+
+        <div className="mt-4 font-normal text-stone-600 space-y-4 text-center md:text-left text-sm md:text-base leading-relaxed">
           {Array.isArray(description) ? (
             description.map((para, index) => (
               <p key={index}>{para}</p>
@@ -22,21 +26,27 @@ const HorizontalCard = ({
             <p>{description}</p>
           )}
         </div>
-        {isButton && (<div className="mt-5">
-          <Button
-            text="Get AI Security Assessment"
-            variant="primary"
-          />
-        </div>)}
+
+        {isButton && (
+          <div className="mt-6 flex justify-center md:justify-start">
+            <Button
+              text="Get AI Security Assessment"
+              variant="primary"
+              className="w-full sm:w-auto"
+            />
+          </div>
+        )}
       </div>
 
-      <div className={`${reverse ? "md:order-1" : "md:order-2"}`}>
+      {/* Image Block */}
+      <div className={`w-full h-64 md:h-full min-h-[250px] md:min-h-[350px] ${reverse ? "md:order-1" : "md:order-2"}`}>
         <img
           src={image}
           alt={title}
-          className="w-full h-full rounded-2xl object-cover"
+          className="w-full h-full rounded-xl md:rounded-2xl object-contain object-center"
         />
       </div>
+
     </div>
   );
 };

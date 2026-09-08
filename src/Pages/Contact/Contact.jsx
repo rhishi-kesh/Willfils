@@ -1,58 +1,63 @@
 import React from "react";
+import { HashLoader } from "react-spinners";
 import Hero from "../../Components/Common/Hero";
 import Container from "../../Shared/Container";
-import SectionTitle from "../../Components/Common/SectionTitle";
+import { useGetContactPage } from "../../Hooks/api/cms_api";
 import ContactForm from "../../Components/Common/ContactForm";
 import ServiceCard from "../../Components/Common/ServiceCard";
-import Icon from "../../assets/shild.png";
+import SectionTitle from "../../Components/Common/SectionTitle";
+const BASE_URL = import.meta.env.VITE_IMAGE_BASE_URL;
+const getImageUrl = (image) => `${BASE_URL}${image}`;
 
-const contents = [
-  {
-    title: "Certified Experts",
-    description:
-      "Our team holds industry certifications including CISSP, CISM, CEH, and cloud security credentials.",
-    image: Icon,
-    showBenefits: false,
-    showButton: false,
-  },
-  {
-    title: "24/7 Monitoring",
-    description: "Round-the-clock security operations center monitoring and incident response capabilities.",
-    image: Icon,
-    showBenefits: false,
-    showButton: false,
-  },
-  {
-    title: "Rapid Response",
-    description: "Emergency security incidents are addressed within 5 minutes of detection and alerting.",
-    image: Icon,
-    showBenefits: false,
-    showButton: false,
-  },
-];
 
 const Contact = () => {
+  const { data, isPending } = useGetContactPage();
+  const pageData = data?.data;
+
+  const heroData = pageData?.hero_section;
+  const contactData = pageData?.contact_section;
+  const servicesData = pageData?.services_section;
+
+  if (isPending) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-black">
+        <HashLoader color="white" />
+      </div>
+    );
+  }
+
+  const contents = servicesData?.items?.map((item) => ({
+    id: item.id,
+    title: item.service_title,       
+    description: item.service_subtitle, 
+    image: getImageUrl(item.service_icon), 
+    showBenefits: false,
+    showButton: false,
+  })) || [];
+
   return (
     <>
-      <Hero title = "Let's Secure Your Business Together" description = "Ready to enhance your cybersecurity posture? Our experts are here to help you build a comprehensive defense strategy tailored to your organization." />
+      <Hero
+        title={heroData?.title}
+        description={heroData?.description}
+        backgroundImage={heroData?.background_image}
+      />
       <Container>
         <div className="mt-15">
-            <SectionTitle
-                title="Ready to Enhance Your Security?"
-                description="Get a free security assessment and discover how our managed SOC can protect your organization."
-                width="60%"
-                align="center"
-            />
-            
-            <div>
-                <ContactForm/>
-            </div>
-
-            <div className="block md:grid grid-cols-1 md:grid-cols-3 gap-5 mt-15 mb-10">
-            {contents.map((item, index) => (
-                <ServiceCard key={index} {...item} />
+          <SectionTitle
+            title={contactData?.title}
+            description={contactData?.subtitle}
+            width="60%"
+            align="center"
+          />
+          <div>
+            <ContactForm />
+          </div>
+          <div className="block md:grid grid-cols-1 md:grid-cols-3 gap-5 mt-15 mb-10">
+            {contents.map((item) => (
+              <ServiceCard key={item.id} {...item} />
             ))}
-        </div>
+          </div>
         </div>
       </Container>
     </>
